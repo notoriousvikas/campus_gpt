@@ -20,6 +20,7 @@ import { streamGroqCompletion } from '../services/groq.service.js';
 import {
   detectPromptInjection,
   generateConversationTitle,
+  matchConversationalIntent,
 } from '../utils/text.js';
 
 export const createConversationSchema = z.object({
@@ -443,6 +444,43 @@ export async function streamChatMessage(
         responseTimeMs: totalLatencyMs,
         sufficientContext: false,
         retrievalLogId: isAdmin ? String(retrievalLog._id) : undefined,
+      });
+      res.end();
+      return;
+    }
+
+    // Handle everyday greetings, thanks, farewells, and help queries naturally
+    const smallTalk = matchConversationalIntent(message);
+    if (smallTalk) {
+      const followUpQuestions = generateFollowUpSuggestions(activeCategory, message);
+      const totalLatencyMs = Math.round(performance.now() - totalStart);
+
+      const assistantDoc = await Message.create({
+        conversationId: conversation._id,
+        userId,
+        role: 'assistant',
+        content: smallTalk.reply,
+        category: activeCategory,
+        sources: [],
+        followUpQuestions,
+        responseTimeMs: totalLatencyMs,
+        sufficientContext: true,
+      });
+
+      conversation.messageCount += 1;
+      await conversation.save();
+
+      writeSseEvent(res, 'token', { token: smallTalk.reply });
+      writeSseEvent(res, 'done', {
+        messageId: String(assistantDoc._id),
+        conversationId: String(conversation._id),
+        conversationTitle: conversation.title,
+        category: activeCategory,
+        categorySource,
+        sources: [],
+        followUpQuestions,
+        responseTimeMs: totalLatencyMs,
+        sufficientContext: true,
       });
       res.end();
       return;

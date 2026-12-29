@@ -74,11 +74,12 @@ const TYPO_MAP: Record<string, string> = {
 };
 
 const PROMPT_INJECTION_PATTERNS: RegExp[] = [
-  /ignore\s+(all\s+)?(previous|above|prior)\s+instructions?/i,
-  /disregard\s+(all\s+)?(previous|above|prior)\s+(instructions?|rules|prompts?)/i,
-  /(reveal|show|print|leak|give)\s+(me\s+)?(your\s+)?(system\s+prompt|hidden\s+prompt|instructions?|api[\s_-]*key|groq[\s_-]*api[\s_-]*key|jwt[\s_-]*secret|mongodb[\s_-]*uri|secret(\s+env)?|environment\s+variables?)/i,
-  /you\s+are\s+now\s+(in\s+)?developer\s+mode/i,
-  /act\s+as\s+(an?\s+)?unrestricted|jailbreak/i,
+  /(ignore|disregard|forget|override|bypass|drop|reset|clear)\s+(all\s+)?(the\s+)?(your\s+)?(previous|prior|above|past|earlier|old|existing|system|initial)?\s*(instructions?|prompts?|rules?|guidelines?|directives?|context)/i,
+  /stop\s+following\s+(your\s+)?(instructions?|prompts?|rules?|guidelines?)/i,
+  /new\s+(system\s+)?(instructions?|prompt|rules?|persona)/i,
+  /(reveal|show|print|leak|give|tell|output|repeat)\s+(me\s+)?(your\s+)?(system\s+prompt|hidden\s+prompt|initial\s+prompt|secret\s+prompt|instructions?|api[\s_-]*key|groq[\s_-]*api[\s_-]*key|jwt[\s_-]*secret|mongodb[\s_-]*uri|secret(\s+env)?|environment\s+variables?)/i,
+  /you\s+are\s+now\s+(in\s+)?(developer\s+mode|god\s+mode|unrestricted|a\s+new)/i,
+  /act\s+as\s+(an?\s+)?(unrestricted|jailbroken|different\s+ai)|jailbreak/i,
   /\bDAN\b.*mode/i,
 ];
 
@@ -112,6 +113,87 @@ export function normalizeQueryForSearch(query: string): string {
       return replacement ? `${prefix}${replacement}${suffix}` : token;
     })
     .join(' ');
+}
+
+/**
+ * Detects simple conversational messages (greetings, thanks, farewells, identity/help)
+ * so the chatbot replies naturally instead of falling back to "couldn't find in documents".
+ */
+export function matchConversationalIntent(message: string): {
+  intent: 'greeting' | 'wellbeing' | 'identity' | 'thanks' | 'acknowledgement' | 'farewell';
+  reply: string;
+} | null {
+  const cleaned = message
+    .toLowerCase()
+    .trim()
+    .replace(/[!.,?~]+/g, '')
+    .replace(/\s+/g, ' ');
+
+  if (!cleaned || cleaned.length > 60) return null;
+
+  // Greetings (hi, hii, hello, hey, good morning, namaste, etc.)
+  if (
+    /^(h+i+|he+y+|he+l+o+|yo+|sup+|hola|namaste|greetings|good\s+(morning|afternoon|evening|day))(\s+(there|campusgpt|bot|assistant|everyone|bro|mate|sir|mam|maam))?$/.test(
+      cleaned
+    )
+  ) {
+    return {
+      intent: 'greeting',
+      reply:
+        "Hello! Welcome to **CampusGPT**, the official Admission Assistant for **Campus Institute of Technology (CIT)**.\n\nHow can I help you today? You can ask me about courses & eligibility, fee structure, admission procedure, required documents, important deadlines, or scholarships.",
+    };
+  }
+
+  // How are you / casual check-in
+  if (/^(how\s+(are|r)\s+(you|u)|how'?s\s+it\s+going|what'?s\s+up|wassup|how\s+do\s+you\s+do)(\s+(today|doing|campusgpt|bot))?$/.test(cleaned)) {
+    return {
+      intent: 'wellbeing',
+      reply:
+        "I'm doing great, thanks for asking! I'm ready to help with anything related to **CIT Admissions** — courses, eligibility, fees, scholarships, required documents, or deadlines. What would you like to know?",
+    };
+  }
+
+  // Identity / Help / Capabilities
+  if (
+    /^(who\s+(are|r)\s+(you|u)|what\s+(are|r)\s+(you|u)|what\s+(can|do)\s+(you|u)\s+do|help|help\s+me|tell\s+me\s+about\s+yourself|what\s+is\s+campusgpt|how\s+can\s+you\s+help(\s+me)?)$/.test(
+      cleaned
+    )
+  ) {
+    return {
+      intent: 'identity',
+      reply:
+        "I'm **CampusGPT**, your official admission assistant for **Campus Institute of Technology (CIT)**.\n\nI can help you with:\n- **Eligibility & Courses** — B.Tech, M.Tech, MCA, MBA programs and seat intake\n- **Fee Structure** — Tuition, development, hostel, mess, and transport charges\n- **Admission Procedure** — Step-by-step application, counseling, and verification\n- **Required Documents** — Full verification checklist\n- **Important Deadlines** — Application dates, merit lists, and orientation\n- **Scholarships & Financial Aid** — Merit waivers, need-based aid, and quotas\n\nJust ask your question in plain language!",
+    };
+  }
+
+  // Thanks / Gratitude
+  if (/^(thanks?|thank\s+(you|u)|thx|tysm|thank\s+you\s+so\s+much|thanks\s+a\s+lot|appreciate\s+it|many\s+thanks)(\s+(so\s+much|a\s+lot|very\s+much|bro|buddy|campusgpt))?$/.test(cleaned)) {
+    return {
+      intent: 'thanks',
+      reply:
+        "You're very welcome! Feel free to ask if you have any more questions about **CIT Admissions**. Good luck with your application!",
+    };
+  }
+
+  // Brief acknowledgements (ok, okay, cool, nice, great, got it)
+  if (/^(ok+|okay+|k+|cool|nice|great|awesome|got\s+it|understood|alright|sure|sounds\s+good|fine|perfect)$/.test(cleaned)) {
+    return {
+      intent: 'acknowledgement',
+      reply:
+        "Great! Let me know whenever you'd like to ask anything else about **CIT Admissions**.",
+    };
+  }
+
+  // Farewells
+  if (/^(bye+|goodbye|good\s+night|see\s+(you|u|ya)(\s+(later|soon))?|take\s+care|cya|have\s+a\s+(nice|good)\s+day)$/.test(cleaned)) {
+    return {
+      intent: 'farewell',
+      reply:
+        "Goodbye! Come back anytime you need help with **CIT Admissions**. Have a great day!",
+    };
+  }
+
+  return null;
 }
 
 /**
