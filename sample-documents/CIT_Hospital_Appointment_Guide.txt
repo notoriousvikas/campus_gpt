@@ -1,0 +1,56 @@
+[Page 1]
+CAMPUS INSTITUTE OF TECHNOLOGY (CIT)
+CAMPUS HEALTH CENTER & HOSPITAL APPOINTMENT GUIDE
+(FICTIONAL DEMONSTRATION DATA FOR ADMINISTRATIVE INFORMATION ONLY)
+
+IMPORTANT NOTICE: This document provides administrative hospital appointment procedures, department schedules, and contact details only. It does not offer medical diagnoses or treatment advice.
+
+1. Available Hospital Departments
+The CIT Campus Health Center operates the following outpatient departments (OPD):
+- General Medicine
+- Dentistry (Dental Care)
+- Orthopedics
+- Ophthalmology (Eye Care)
+- Dermatology (Skin)
+- Physiotherapy
+- Women's Health & Gynecology
+- Counseling & Mental Wellness Center
+- Diagnostic Lab (Blood tests, X-Ray, ECG)
+- 24x7 Pharmacy & Emergency First-Aid Unit
+
+2. OPD Timings
+- General Medicine: Monday to Saturday, 8:30 AM - 1:30 PM and 4:00 PM - 7:00 PM
+- Dentistry: Monday, Wednesday, Friday, 9:30 AM - 1:00 PM
+- Orthopedics: Tuesday, Thursday, 2:00 PM - 5:00 PM
+- Ophthalmology: Wednesday, Saturday, 10:00 AM - 1:00 PM
+- Dermatology: Tuesday, Friday, 10:30 AM - 1:00 PM
+- Physiotherapy: Monday to Friday, 9:00 AM - 5:00 PM
+- Counseling & Wellness: Monday to Friday, 10:00 AM - 6:00 PM (confidential student sessions)
+- Emergency & Ambulance Service: Open 24 hours, 7 days a week (365 days)
+- Diagnostic Sample Collection: Monday to Saturday, 7:30 AM - 11:00 AM
+
+[Page 2]
+3. Appointment Booking Procedure
+Step 1: Online Booking — Visit health.cit-demo.edu and sign in with your CIT Student/Staff ID, choose the department, select an available time slot, and confirm. You will receive an SMS/email token number.
+Step 2: Walk-In Registration — Visit the Reception Desk in Block H at least 15 minutes before the OPD slot to receive a paper OPD slip.
+Step 3: Phone Booking — Call the reception desk at +91-80-5550-3000 during working hours for same-day or next-day slot confirmation.
+Step 4: Cancellations / Rescheduling — Cancel or reschedule at least 2 hours prior to the slot so other students can book the appointment.
+
+Consultation Fee: Free basic OPD consultation for enrolled CIT students and hostel residents. Nominal charges apply for specialized diagnostic tests and external referrals.
+
+4. Required Documents for Your Visit
+- Valid CIT Student / Faculty ID Card (mandatory for free OPD consultation)
+- Appointment Confirmation Token (SMS/Email) for pre-booked slots
+- Previous prescriptions or medical reports (if visiting for a follow-up)
+- Student Health Insurance Card (for cashless external hospitalization referrals)
+- Parent/Guardian contact number for emergency admissions
+
+5. Emergency and Contact Information
+- 24x7 Campus Emergency & Ambulance Helpline: +91-80-5550-3911
+- Hospital Reception / Appointments: +91-80-5550-3000
+- Email: hospital@cit-demo.edu
+- Location: Block H (Near North Hostel Gate), CIT Campus
+- Pharmacy Desk: +91-80-5550-3015
+- Counseling Desk (Confidential): counseling@cit-demo.edu | +91-80-5550-3050
+
+Note: For severe emergencies, dial the campus ambulance helpline immediately or proceed straight to the Block H Emergency Ward without waiting for an appointment.

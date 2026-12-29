@@ -1,0 +1,54 @@
+[Page 1]
+CAMPUS INSTITUTE OF TECHNOLOGY (CIT)
+CENTRAL LIBRARY RULES, TIMINGS AND CATALOG
+(FICTIONAL DEMONSTRATION DATA FOR ACADEMIC PROJECT)
+
+1. Library Timings
+The CIT Central Library (Dr. APJ Abdul Kalam Knowledge Resource Center) operates on the following schedule:
+- Monday to Friday: 8:00 AM to 10:00 PM
+- Saturdays: 9:00 AM to 6:00 PM
+- Sundays and Public Holidays: 10:00 AM to 4:00 PM (Reading Room only; issue/return counter closed)
+- During Examination Weeks: Extended reading room hours until 11:30 PM (Monday to Sunday).
+
+2. Library Membership
+- All enrolled students, faculty members, and full-time research scholars automatically receive library membership upon issuance of their CIT Smart ID Card.
+- Visitors and alumni may apply for a temporary reading-only pass at the circulation desk with valid government ID and a refundable deposit of INR 500.
+
+3. Book Borrowing Rules and Loan Limits
+- Undergraduate (B.Tech) Students: Maximum 4 books at a time for 14 days.
+- Postgraduate (M.Tech / MCA / MBA) Students: Maximum 6 books at a time for 21 days.
+- Faculty Members: Maximum 12 books at a time for 60 days.
+- Reference books, rare editions, newspapers, and bound journals are strictly for in-library use and cannot be checked out overnight.
+- Books may be renewed up to 2 times online through the library OPAC portal if no other student has placed a reservation hold on the title.
+
+[Page 2]
+4. Late Return Fines and Lost Book Policy
+- Overdue Fine: INR 5 per book per day for the first 7 overdue days.
+- Extended Overdue Fine: INR 10 per book per day beyond 7 overdue days.
+- Maximum accumulated fine is capped at INR 500 per book, after which borrowing privileges are temporarily suspended until clearance.
+- Lost or Damaged Book: The borrower must either replace the exact same edition (or newer edition) of the book or pay the current market price plus a INR 200 processing fee.
+
+5. Digital Resources and E-Library Access
+CIT Central Library provides campus-wide and VPN remote access to:
+- IEEE Xplore Digital Library (Engineering & CS journals)
+- SpringerLink E-Books & Lecture Notes in Computer Science
+- ACM Digital Library
+- NPTEL Video Lecture Archive (offline local server)
+- Delnet Inter-Library Loan Network
+- Over 18,000 e-books and 4,500 e-journals via the portal: library.cit-demo.edu
+
+[Page 3]
+6. Sample Book Availability Snapshot (Demonstration Inventory)
+- "Introduction to Algorithms" (CLRS, 4th Ed.) | Call No: QA76.6 | Available: 9 of 15 copies | Shelf: CS-A2
+- "Database System Concepts" (Silberschatz, 7th Ed.) | Call No: QA76.9 | Available: 6 of 12 copies | Shelf: CS-B1
+- "Operating System Concepts" (Silberschatz, 10th Ed.) | Call No: QA76.76 | Available: 4 of 10 copies | Shelf: CS-B4
+- "Computer Networking: A Top-Down Approach" (Kurose & Ross, 8th Ed.) | Call No: TK5105 | Available: 7 of 10 copies | Shelf: CS-C2
+- "Artificial Intelligence: A Modern Approach" (Russell & Norvig, 4th Ed.) | Call No: Q335 | Available: 3 of 8 copies | Shelf: AI-A1
+- "Signals and Systems" (Oppenheim, 2nd Ed.) | Call No: TK5102 | Available: 5 of 9 copies | Shelf: EC-A3
+- "Clean Code" (Robert C. Martin) | Call No: QA76.76 | Available: 0 of 6 copies (Waitlist: 2) | Shelf: CS-D1
+- "Higher Engineering Mathematics" (B.S. Grewal) | Call No: TA330 | Available: 14 of 25 copies | Shelf: MA-A1
+
+7. General Library Etiquette
+Strict silence is required in the reading rooms. Bags must be stored at the property counter. Food and open beverages are prohibited (sealed water bottles allowed). Group discussion rooms (capacity 6-8) can be booked for 2-hour slots via library.cit-demo.edu.
+
+Contact: Chief Librarian | library@cit-demo.edu | +91-80-5550-2001 | Central Knowledge Block.

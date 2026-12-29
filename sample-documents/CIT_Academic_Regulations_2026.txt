@@ -1,0 +1,61 @@
+[Page 1]
+CAMPUS INSTITUTE OF TECHNOLOGY (CIT)
+ACADEMIC REGULATIONS AND STUDENT HANDBOOK
+(FICTIONAL DEMONSTRATION DATA FOR ACADEMIC PROJECT)
+
+1. Academic Structure and Semester System
+CIT follows a Choice Based Credit System (CBCS) with two regular semesters per academic year:
+- Odd Semester (Fall): August to December (16 instructional weeks)
+- Even Semester (Spring): January to May (16 instructional weeks)
+- Summer Term (Optional for backlog/internship): June to July (6 weeks)
+
+B.Tech students must earn a total of 160 credits over 8 semesters to qualify for graduation. Typical semester workload is 20 to 22 credits.
+
+2. Attendance Policy and Condonation
+- Minimum Mandatory Attendance: Students must maintain at least 75% attendance in EACH subject (theory and laboratory separately) to be eligible to appear for the End-Semester Examination (ESE).
+- Condonation Range (65% to 74%): Students with attendance between 65% and 74% due to genuine medical emergencies, hospitalization, or authorized university sports representation may apply for condonation. They must submit a medical certificate within 5 working days of returning and pay a condonation fee of INR 1,500 per semester with Dean (Academics) approval.
+- Below 65% Attendance: Students with less than 65% attendance in a subject are detained from appearing in that semester examination and must re-register for the course in the next offering.
+
+[Page 2]
+3. Internal Assessment and Evaluation Scheme
+Each theory course carries 100 total marks distributed as:
+- Continuous Internal Evaluation (CIE): 40 marks
+  - Two Mid-Semester Tests (MST-1 and MST-2): 20 marks (best average scaled)
+  - Quizzes, Assignments & Case Studies: 10 marks
+  - Seminar / Mini-Project / Class Participation: 10 marks
+- End-Semester Examination (ESE): 60 marks (3-hour written exam)
+
+Laboratory courses carry 100 marks: 60 marks continuous lab performance & record, and 40 marks final practical exam + viva voce.
+
+4. Grading Scale and CGPA Calculation
+CIT uses a 10-point absolute/relative grading scale:
+- O (Outstanding): 90 - 100 marks = 10 grade points
+- A+ (Excellent): 80 - 89 marks = 9 grade points
+- A (Very Good): 70 - 79 marks = 8 grade points
+- B+ (Good): 60 - 69 marks = 7 grade points
+- B (Above Average): 50 - 59 marks = 6 grade points
+- C (Average/Pass): 40 - 49 marks = 5 grade points
+- F (Fail): Below 40 marks = 0 grade points
+
+Percentage Conversion Formula: Approximate Percentage = (CGPA - 0.75) * 10 (or CGPA * 9.5 for older batches where specified on the transcript).
+
+[Page 3]
+5. Sample B.Tech CSE Core Subjects by Semester
+- Semester 1: Engineering Mathematics-I, Physics, C Programming, Basic Electrical Engineering, Engineering Graphics.
+- Semester 3: Data Structures and Algorithms, Discrete Mathematics, Computer Organization, Digital Logic Design, Object-Oriented Programming (Java/TypeScript).
+- Semester 5: Operating Systems, Database Management Systems (DBMS), Computer Networks, Software Engineering, Theory of Computation.
+- Semester 7: Artificial Intelligence & Machine Learning, Cloud Computing, Compiler Design, Major Project Phase-I, Open Electives.
+
+6. Academic Calendar Highlights (2026-27 Demo)
+- Odd Semester Classes Start: August 3, 2026
+- Mid-Semester Test 1 (MST-1): September 21 - September 25, 2026
+- Annual Tech Fest (CITronix): October 16 - October 17, 2026
+- Mid-Semester Test 2 (MST-2): November 2 - November 6, 2026
+- Last Instructional Day (Odd Sem): November 27, 2026
+- Even Semester Classes Start: January 11, 2027
+- Winter Vacation: December 24, 2026 - January 8, 2027
+
+7. Class Schedules
+Regular academic hours are Monday to Friday from 9:00 AM to 4:45 PM (lunch break 12:45 PM to 1:45 PM). Saturday mornings (9:00 AM - 12:30 PM) are reserved for mentoring, placement training, clubs, and make-up labs.
+
+Contact: Academic Section | academics@cit-demo.edu | +91-80-5550-1020 | Block A, First Floor.

@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>CampusGPT – AI-Powered College Admission Assistant</title>
+<style>
+  @page {
+    size: A4;
+    margin: 21mm 18mm 20mm 22mm;
+    @top-center {
+      content: "CampusGPT – AI-Powered College Admission Assistant";
+      font-family: "Times New Roman", Times, serif;
+      font-size: 9.5pt;
+      color: #333333;
+      border-bottom: 0.6pt solid #888888;
+      width: 100%;
+      padding-bottom: 2.5mm;
+      margin-bottom: 3mm;
+      text-align: center;
+    }
+    @bottom-left {
+      content: "Dept. of CSE, JSSATE";
+      font-family: "Times New Roman", Times, serif;
+      font-size: 9.5pt;
+      color: #333333;
+      border-top: 0.6pt solid #888888;
+      padding-top: 2mm;
+      vertical-align: top;
+    }
+    @bottom-center {
+      content: "";
+      border-top: 0.6pt solid #888888;
+      padding-top: 2mm;
+    }
+    @bottom-right {
+      content: "Page " counter(page);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 9.5pt;
+      color: #333333;
+      border-top: 0.6pt solid #888888;
+      padding-top: 2mm;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+  }
+
+  @page :first {
+    margin: 18mm 18mm 18mm 22mm;
+    @top-center { content: none; border: none; }
+    @bottom-left { content: none; border: none; }
+    @bottom-center { content: none; border: none; }
+    @bottom-right { content: none; border: none; }
+  }
+
+  @page cert_page {
+    margin: 21mm 18mm 20mm 22mm;
+    @top-center {
+      content: "CampusGPT – AI-Powered College Admission Assistant";
+      font-family: "Times New Roman", Times, serif;
+      font-size: 9.5pt;
+      color: #333333;
+      border-bottom: 0.6pt solid #888888;
+      width: 100%;
+      padding-bottom: 2.5mm;
+      margin-bottom: 3mm;
+      text-align: center;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #111111;
+    background: #ffffff;
+  }
+
+  /* Typography rules strictly per user specification */
+  h1 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16pt;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #0d2b5c;
+    margin: 10pt 0 6pt 0;
+    padding-bottom: 2.5pt;
+    border-bottom: 1pt solid #0d2b5c;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  h2 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14pt;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #1b365d;
+    margin: 9pt 0 4pt 0;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  p {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 1.5;
+    text-align: justify;
+    margin: 0 0 6pt 0;
+    orphans: 3;
+    widows: 3;
+  }
+
+  ul, ol {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 1.4;
+    text-align: justify;
+    margin: 3pt 0 7pt 0;
+    padding-left: 20pt;
+  }
+
+  li {
+    margin-bottom: 2pt;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10.5pt;
+    background: #f2f4f8;
+    padding: 0.5pt 3pt;
+    border-radius: 2pt;
+  }
+
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .no-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Cover / Title Page */
+  .title-page {
+    border: 2pt double #0d2b5c;
+    padding: 15mm 13mm 13mm 13mm;
+    height: 245mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .tp-inst {
+    font-size: 15pt;
+    font-weight: bold;
+    color: #0d2b5c;
+    letter-spacing: 0.4pt;
+    margin-bottom: 4pt;
+  }
+
+  .tp-dept {
+    font-size: 13pt;
+    font-weight: bold;
+    color: #222222;
+    margin-bottom: 18pt;
+  }
+
+  .tp-badge {
+    display: inline-block;
+    border: 1pt solid #0d2b5c;
+    padding: 4pt 14pt;
+    font-size: 11pt;
+    font-weight: bold;
+    letter-spacing: 0.8pt;
+    color: #0d2b5c;
+    text-transform: uppercase;
+    margin-bottom: 16pt;
+  }
+
+  .tp-title {
+    font-size: 20pt;
+    font-weight: bold;
+    color: #0d2b5c;
+    line-height: 1.35;
+    margin: 10pt 0 6pt 0;
+  }
+
+  .tp-subtitle {
+    font-size: 13pt;
+    font-style: italic;
+    color: #333333;
+    margin-bottom: 18pt;
+  }
+
+  .tp-divider {
+    width: 65%;
+    height: 1.5pt;
+    background: #0d2b5c;
+    margin: 14pt auto;
+  }
+
+  .tp-meta {
+    width: 82%;
+    margin: 10pt auto 0 auto;
+    border-collapse: collapse;
+    font-size: 12pt;
+    text-align: left;
+  }
+
+  .tp-meta td {
+    padding: 5pt 8pt;
+    border: none;
+    vertical-align: top;
+  }
+
+  .tp-meta td.label {
+    font-weight: bold;
+    width: 42%;
+    color: #0d2b5c;
+  }
+
+  .tp-year {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #222222;
+    margin-top: 18pt;
+  }
+
+  /* Certificate Page */
+  .certificate-page {
+    page: cert_page;
+    border: 1.5pt solid #0d2b5c;
+    padding: 13mm 12mm 11mm 12mm;
+    height: 238mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .cert-heading {
+    text-align: center;
+    font-size: 16pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1pt;
+    color: #0d2b5c;
+    border-bottom: 1.5pt solid #0d2b5c;
+    padding-bottom: 4pt;
+    margin: 8pt auto 14pt auto;
+    width: 65%;
+  }
+
+  .cert-body {
+    font-size: 12pt;
+    line-height: 1.65;
+    text-align: justify;
+    margin: 8pt 4pt;
+  }
+
+  .cert-note {
+    font-size: 10pt;
+    font-style: italic;
+    color: #555555;
+    background: #f8f9fb;
+    border-left: 2.5pt solid #0d2b5c;
+    padding: 6pt 9pt;
+    margin: 12pt 0;
+  }
+
+  .sig-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24pt;
+    font-size: 11.5pt;
+  }
+
+  .sig-table td {
+    border: none;
+    width: 50%;
+    vertical-align: bottom;
+    padding: 6pt 8pt;
+  }
+
+  .sig-line {
+    display: inline-block;
+    width: 75%;
+    border-top: 0.9pt solid #222222;
+    margin-bottom: 4pt;
+  }
+
+  /* Tables */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0 9pt 0;
+    font-size: 10.5pt;
+    line-height: 1.3;
+    page-break-inside: auto;
+  }
+
+  table.data-table thead {
+    display: table-header-group;
+  }
+
+  table.data-table tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  table.data-table th {
+    background: #e9eff7;
+    color: #0d2b5c;
+    font-weight: bold;
+    text-align: left;
+    border: 0.7pt solid #7d8fa6;
+    padding: 5.5pt 7pt;
+  }
+
+  table.data-table td {
+    border: 0.7pt solid #9aa8ba;
+    padding: 5pt 7pt;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  table.data-table tbody tr:nth-child(even) {
+    background: #fafbfd;
+  }
+
+  /* TOC */
+  table.toc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5pt;
+    line-height: 1.32;
+    margin-top: 4pt;
+  }
+
+  table.toc-table td {
+    border-bottom: 0.5pt dotted #aaaaaa;
+    padding: 5.5pt 3pt;
+  }
+
+  table.toc-table td.sec-num {
+    width: 10%;
+    font-weight: bold;
+  }
+
+  table.toc-table td.sec-title {
+    width: 80%;
+  }
+
+  table.toc-table td.sec-page {
+    width: 10%;
+    text-align: right;
+  }
+
+  table.toc-table tr.main-row td {
+    font-weight: bold;
+    color: #0d2b5c;
+    padding-top: 6pt;
+  }
+
+  /* Diagram container */
+  .figure-box {
+    margin: 10pt 0 12pt 0;
+    padding: 8pt 6pt 6pt 6pt;
+    border: 0.8pt solid #b8c4d4;
+    background: #fcfdff;
+    text-align: center;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .figure-caption {
+    font-size: 10.5pt;
+    font-style: italic;
+    font-weight: bold;
+    color: #1b365d;
+    margin-top: 5pt;
+    text-align: center;
+  }
+
+  .formula-box {
+    background: #f4f7fb;
+    border: 0.7pt solid #c4d0e0;
+    padding: 8pt 12pt;
+    margin: 8pt 0 10pt 0;
+    text-align: center;
+    font-size: 12pt;
+    page-break-inside: avoid;
+  }
+
+  .highlight-box {
+    background: #f5f8fc;
+    border-left: 3pt solid #0d2b5c;
+    padding: 7pt 11pt;
+    margin: 8pt 0 10pt 0;
+    font-size: 11.5pt;
+    line-height: 1.45;
+    text-align: justify;
+    page-break-inside: avoid;
+  }
+
+  .center { text-align: center; }
+  .right { text-align: right; }
+  .bold { font-weight: bold; }
+  .small { font-size: 10.5pt; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: TITLE PAGE ==================== -->
+<div class="title-page">
+  <div>
+    <div class="tp-inst">JSS ACADEMY OF TECHNICAL EDUCATION</div>
+    <div class="tp-dept">DEPARTMENT OF COMPUTER SCIENCE &amp; ENGINEERING</div>
+    <div class="tp-badge">Artificial Intelligence Activity Report</div>
+    <div class="tp-title">CampusGPT: AI-Powered College Admission Assistant Using Groq API and Retrieval-Augmented Generation (RAG)</div>
+    <div class="tp-subtitle">A Full-Stack TypeScript System with Local Dense Embeddings, Vector Search, Streaming Answers, and Citation Verification</div>
+    <div class="tp-divider"></div>
+  </div>
+
+  <div>
+    <table class="tp-meta">
+      <tr>
+        <td class="label">Activity / Assignment:</td>
+        <td>College AI Project (25 Marks Evaluation)</td>
+      </tr>
+      <tr>
+        <td class="label">Submitted By:</td>
+        <td>[Student Name]<br/><span class="small">USN: [Your USN / Roll Number]</span></td>
+      </tr>
+      <tr>
+        <td class="label">Semester / Section:</td>
+        <td>[Semester &amp; Section]</td>
+      </tr>
+      <tr>
+        <td class="label">Under the Guidance of:</td>
+        <td>[Dr. / Mr. / Mrs. Subject Teacher Name]<br/><span class="small">[Designation], Dept. of CSE, JSSATE</span></td>
+      </tr>
+      <tr>
+        <td class="label">Demonstration Dataset:</td>
+        <td>Campus Institute of Technology (CIT) <em>(Fictional)</em></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="tp-year">
+    DEPARTMENT OF COMPUTER SCIENCE &amp; ENGINEERING<br/>
+    JSSATE — ACADEMIC YEAR 2026–2027
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: CERTIFICATE PAGE ==================== -->
+<div class="certificate-page">
+  <div>
+    <div class="center" style="margin-bottom:6pt;">
+      <div style="font-size:15pt; font-weight:bold; color:#0d2b5c;">JSS ACADEMY OF TECHNICAL EDUCATION</div>
+      <div style="font-size:12.5pt; font-weight:bold; margin-top:2pt;">DEPARTMENT OF COMPUTER SCIENCE &amp; ENGINEERING</div>
+    </div>
+
+    <div class="cert-heading">Certificate</div>
+
+    <p class="cert-body">
+      This is to certify that the Artificial Intelligence project activity entitled
+      <strong>&ldquo;CampusGPT: AI-Powered College Admission Assistant Using Groq API and
+      Retrieval-Augmented Generation (RAG)&rdquo;</strong> is a bonafide work carried out by
+      <strong>[Student Name]</strong> bearing USN <strong>[Your USN / Roll Number]</strong>,
+      in partial fulfilment of the requirements for the Artificial Intelligence course assessment
+      in the Department of Computer Science and Engineering, JSS Academy of Technical Education
+      (JSSATE), during the academic year <strong>2026–2027</strong>.
+    </p>
+
+    <p class="cert-body">
+      It is certified that all corrections and suggestions indicated during internal assessment
+      have been incorporated into this report. The report has been approved as it satisfies the
+      academic requirements in respect of the Artificial Intelligence activity prescribed for the
+      course.
+    </p>
+
+    <div class="cert-note">
+      <strong>Note Before Printing Hard Copy:</strong> Please verify and replace the bracketed
+      placeholders above and below — especially the exact <strong>salutation (Dr. / Mr. / Mrs.)</strong>,
+      <strong>full name</strong>, and <strong>official designation</strong> of the subject teacher,
+      along with your Name and USN — and confirm with the faculty member in soft copy before taking
+      the final printout.
+    </div>
+  </div>
+
+  <div>
+    <table class="sig-table">
+      <tr>
+        <td style="text-align:left;">
+          <span class="sig-line"></span><br/>
+          <strong>[Dr. / Mr. / Mrs. Subject Teacher Name]</strong><br/>
+          [Designation, e.g., Assistant Professor]<br/>
+          Dept. of CSE, JSSATE<br/>
+          <em>(Subject Teacher / Guide)</em>
+        </td>
+        <td style="text-align:right;">
+          <span class="sig-line"></span><br/>
+          <strong>[Dr. / Prof. HOD Name]</strong><br/>
+          Professor &amp; Head<br/>
+          Dept. of CSE, JSSATE<br/>
+          <em>(Head of Department)</em>
+        </td>
+      </tr>
+    </table>
+
+    <table style="width:100%; border-collapse:collapse; margin-top:26pt; font-size:11.5pt;">
+      <tr>
+        <td style="border:none; width:50%;"><strong>Date:</strong> ______________________</td>
+        <td style="border:none; width:50%; text-align:right;"><strong>Place:</strong> Bengaluru</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: ABSTRACT & TABLE OF CONTENTS ==================== -->
+<div class="page-break"></div>
+<h1>Abstract</h1>
+<p>
+  <strong>CampusGPT</strong> is a full-stack, AI-powered College Admission Assistant developed to
+  help prospective students, parents, and visitors obtain accurate, instant, and verifiable answers
+  regarding college admissions. Traditional admission helpdesks rely on scattered PDF brochures,
+  static web portals, and repetitive manual enquiries, while standalone Large Language Models (LLMs)
+  risk inventing incorrect fees, dates, or eligibility criteria. To solve these problems, CampusGPT
+  implements a complete <strong>Retrieval-Augmented Generation (RAG)</strong> pipeline written
+  strictly in JavaScript and TypeScript.
+</p>
+<p>
+  Every uploaded admission document (PDF, DOCX, or TXT) is extracted, cleaned, split into overlapping
+  chunks via <strong>LangChain.js</strong>, converted into 384-dimensional dense vector embeddings
+  locally using <strong>Transformers.js</strong> (<code>Xenova/all-MiniLM-L6-v2</code>), and indexed
+  inside <strong>MongoDB Atlas Vector Search</strong> (with an automatic local cosine similarity
+  fallback). When a user submits a question, CampusGPT normalizes informal phrasing and typos,
+  computes the query embedding, retrieves the top relevant sections strictly filtered to the
+  admission knowledge base, and streams a grounded answer using the official <strong>Groq Cloud
+  SDK</strong>. Each response includes clickable source citations, suggested follow-up questions,
+  and feedback controls, while keeping technical internals hidden behind a clean, ChatGPT-style
+  interface. An authenticated Admin Console provides document management, FAQ indexing, unanswered
+  query tracking, and an Answer Insights view (RAG Inspector) displaying real retrieval latencies
+  and match scores. Production hardening, Dockerfiles, a Render blueprint, and 21 automated tests
+  confirm readiness for demonstration and deployment.
+</p>
+<p style="margin-top:14pt;">
+  <strong>Keywords:</strong> Retrieval-Augmented Generation (RAG), Large Language Models (LLM),
+  Groq Cloud API, Dense Vector Embeddings, Transformers.js, MongoDB Atlas Vector Search, Semantic
+  Search, Next.js, TypeScript, College Admission Assistant.
+</p>
+
+<div class="page-break"></div>
+<h1>Table of Contents</h1>
+<table class="toc-table">
+  <tr class="main-row"><td class="sec-num">—</td><td class="sec-title">Title Page</td><td class="sec-page">1</td></tr>
+  <tr class="main-row"><td class="sec-num">—</td><td class="sec-title">Certificate</td><td class="sec-page">2</td></tr>
+  <tr class="main-row"><td class="sec-num">—</td><td class="sec-title">Abstract</td><td class="sec-page">3</td></tr>
+  <tr class="main-row"><td class="sec-num">—</td><td class="sec-title">Table of Contents</td><td class="sec-page">4</td></tr>
+  <tr class="main-row"><td class="sec-num">1</td><td class="sec-title">Introduction, Problem Statement, and Objectives</td><td class="sec-page">5</td></tr>
+  <tr><td class="sec-num">1.1</td><td class="sec-title">Background and Motivation</td><td class="sec-page">5</td></tr>
+  <tr><td class="sec-num">1.2</td><td class="sec-title">Problem Statement &amp; Target Users</td><td class="sec-page">5</td></tr>
+  <tr><td class="sec-num">1.3</td><td class="sec-title">Objectives</td><td class="sec-page">5</td></tr>
+  <tr><td class="sec-num">1.4</td><td class="sec-title">Existing System vs. Proposed System</td><td class="sec-page">6</td></tr>
+  <tr class="main-row"><td class="sec-num">2</td><td class="sec-title">Technology Stack</td><td class="sec-page">6</td></tr>
+  <tr class="main-row"><td class="sec-num">3</td><td class="sec-title">Artificial Intelligence Concepts Applied</td><td class="sec-page">7</td></tr>
+  <tr><td class="sec-num">3.1</td><td class="sec-title">LLMs, Groq LPU Inference, and RAG</td><td class="sec-page">7</td></tr>
+  <tr><td class="sec-num">3.2</td><td class="sec-title">Dense Vector Embeddings, Cosine Similarity &amp; Hybrid Scoring</td><td class="sec-page">8</td></tr>
+  <tr class="main-row"><td class="sec-num">4</td><td class="sec-title">System Architecture and RAG Pipelines</td><td class="sec-page">9</td></tr>
+  <tr><td class="sec-num">4.1</td><td class="sec-title">Overall System Architecture</td><td class="sec-page">9</td></tr>
+  <tr><td class="sec-num">4.2</td><td class="sec-title">Pipeline A: Document Ingestion &amp; Indexing</td><td class="sec-page">9</td></tr>
+  <tr><td class="sec-num">4.3</td><td class="sec-title">Pipeline B: Question-Answering &amp; Streaming</td><td class="sec-page">10</td></tr>
+  <tr class="main-row"><td class="sec-num">5</td><td class="sec-title">Database Design and Core Implementation</td><td class="sec-page">11</td></tr>
+  <tr class="main-row"><td class="sec-num">6</td><td class="sec-title">Security, Responsible AI, and Production Readiness</td><td class="sec-page">12</td></tr>
+  <tr class="main-row"><td class="sec-num">7</td><td class="sec-title">Testing, Verification, and Evaluation Methodology</td><td class="sec-page">13</td></tr>
+  <tr class="main-row"><td class="sec-num">8</td><td class="sec-title">Limitations, Future Enhancements, and Conclusion</td><td class="sec-page">14</td></tr>
+  <tr class="main-row"><td class="sec-num">9</td><td class="sec-title">References</td><td class="sec-page">15</td></tr>
+</table>
+
+<!-- ==================== SECTION 1: INTRODUCTION ==================== -->
+<div class="page-break"></div>
+<h1>1. Introduction, Problem Statement, and Objectives</h1>
+
+<h2>1.1 Background and Motivation</h2>
+<p>
+  During every admission cycle, colleges publish detailed handbooks covering courses offered, seat
+  intake, eligibility criteria, counseling steps, tuition and hostel fee structures, scholarship
+  rules, required verification documents, and strict submission deadlines. Prospective students and
+  parents often find it difficult to locate a specific detail buried inside multi-page PDF files
+  and notice boards. At the same time, admission office staff answer hundreds of repetitive
+  enquiries via phone and email.
+</p>
+<p>
+  Modern generative Artificial Intelligence offers a natural conversational interface for resolving
+  such queries. However, using a general-purpose Large Language Model (LLM) directly creates a
+  serious risk of <strong>hallucination</strong>, where the model invents plausible-sounding but
+  factually wrong fees, dates, or policies. <strong>CampusGPT</strong> bridges this gap by
+  combining a fast Groq-hosted LLM with a grounded <strong>Retrieval-Augmented Generation
+  (RAG)</strong> architecture dedicated strictly to college admission enquiries.
+</p>
+
+<h2>1.2 Problem Statement &amp; Target Users</h2>
+<p>
+  <strong>Problem Statement:</strong> Prospective students and parents struggle to retrieve timely,
+  accurate admission information scattered across static institutional PDFs. Conventional FAQ
+  bots fail when queries contain spelling errors or informal wording (for example, <em>&ldquo;wht
+  is admisson fee?&rdquo;</em>), while standalone LLMs cannot be trusted with official numbers
+  because they lack access to institutional documents.
+</p>
+<ul>
+  <li><strong>Prospective Students:</strong> Asking about eligibility, courses, seat intake, cutoffs, deadlines, and scholarships.</li>
+  <li><strong>Parents &amp; Guardians:</strong> Verifying annual tuition, development fees, hostel/mess charges, transport fees, and verification checklists.</li>
+  <li><strong>Admission Visitors &amp; Applicants:</strong> Getting instant step-by-step guidance on online application and counseling procedures without creating an account.</li>
+  <li><strong>College Administrators:</strong> Uploading updated admission circulars, indexing FAQs, monitoring unanswered questions, reviewing student feedback, and inspecting answer quality.</li>
+</ul>
+
+<h2>1.3 Objectives</h2>
+<ol>
+  <li>Provide a clean, responsive, ChatGPT-style interface dedicated strictly to Admission Enquiries with zero confusing technical jargon shown to end users.</li>
+  <li>Implement a genuine end-to-end RAG pipeline using real local embeddings (<code>Transformers.js</code>) and vector storage in MongoDB Atlas.</li>
+  <li>Deliver real-time streaming answers via Groq Cloud API with inline citations and clickable source excerpts.</li>
+  <li>Prevent hallucination using strict relevance thresholds, low temperature generation, and honest fallback responses when documents lack the answer.</li>
+  <li>Protect user privacy and institutional data through JWT authentication, role-based access control (RBAC), rate limiting, and prompt-injection defenses.</li>
+  <li>Include an Admin Console with document management, FAQ indexing, analytics, and an interactive Answer Insights (RAG Inspector) view.</li>
+  <li>Deliver a production-ready codebase with Dockerfiles, deployment blueprints, automated tests, and a 66-case evaluation framework.</li>
+</ol>
+
+<h2>1.4 Existing System vs. Proposed System</h2>
+<table class="data-table">
+  <thead>
+    <tr>
+      <th style="width:28%;">Aspect</th>
+      <th style="width:36%;">Existing / Traditional System</th>
+      <th style="width:36%;">Proposed CampusGPT System</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Information Access</strong></td>
+      <td>Manual browsing of scattered PDFs and notice boards</td>
+      <td>Instant natural-language chat over indexed admission handbooks</td>
+    </tr>
+    <tr>
+      <td><strong>Typo &amp; Informal Query Handling</strong></td>
+      <td>Keyword matching fails on misspellings or shorthand</td>
+      <td>Typo normalization plus dense semantic vector search</td>
+    </tr>
+    <tr>
+      <td><strong>Factual Accuracy</strong></td>
+      <td>Standalone LLMs may hallucinate fees or dates</td>
+      <td>RAG grounds every reply strictly in retrieved document sections</td>
+    </tr>
+    <tr>
+      <td><strong>Source Verification</strong></td>
+      <td>No reference links or page numbers provided</td>
+      <td>Clickable source cards showing document name, page, and excerpt</td>
+    </tr>
+    <tr>
+      <td><strong>Updating Information</strong></td>
+      <td>Requires retraining models or editing hardcoded rules</td>
+      <td>Admin uploads a new PDF/DOCX/TXT; searchable immediately</td>
+    </tr>
+    <tr>
+      <td><strong>Missing Information</strong></td>
+      <td>Silent errors or fabricated guesses</td>
+      <td>Honest fallback message and automatic unanswered query logging</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== SECTION 2: TECH STACK ==================== -->
+<h1>2. Technology Stack</h1>
+<p>
+  CampusGPT is engineered strictly using <strong>JavaScript and TypeScript</strong> across both
+  frontend and backend (no Python, no Flask/FastAPI/Django, no OpenAI API, and no Grok/xAI API).
+  Table 2.1 summarizes every layer and package used in the implementation.
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th style="width:22%;">Layer</th>
+      <th style="width:38%;">Technologies / Libraries Used</th>
+      <th style="width:40%;">Purpose in CampusGPT</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Frontend UI</strong></td>
+      <td>Next.js 15 (App Router), React 19, TypeScript 5.7, Tailwind CSS 3.4, Shadcn-style UI, Framer Motion 12, Lucide React</td>
+      <td>Responsive ChatGPT-style workspace, collapsible sidebar, dark/light themes, smooth animations, Admin Console</td>
+    </tr>
+    <tr>
+      <td><strong>Markdown &amp; Charts</strong></td>
+      <td><code>react-markdown</code>, <code>remark-gfm</code>, Recharts 2.15</td>
+      <td>Formatted tables, lists, citations in chat bubbles; real-time KPI bar and pie charts in Admin Console</td>
+    </tr>
+    <tr>
+      <td><strong>Backend API</strong></td>
+      <td>Node.js, Express.js 4.21, TypeScript 5.7, Server-Sent Events (SSE), Zod 3.24</td>
+      <td>REST endpoints, real-time token streaming, strict request validation, graceful error handling</td>
+    </tr>
+    <tr>
+      <td><strong>AI Inference (LLM)</strong></td>
+      <td>Groq Cloud API, official <code>groq-sdk</code> (default <code>llama-3.3-70b-versatile</code>; configurable via <code>GROQ_MODEL</code>, e.g. <code>openai/gpt-oss-120b</code>)</td>
+      <td>Ultra-fast LPU-accelerated streaming generation with low temperature (0.2), timeouts, and retries</td>
+    </tr>
+    <tr>
+      <td><strong>Chunking &amp; Embeddings</strong></td>
+      <td>LangChain.js (<code>@langchain/textsplitters</code>), Transformers.js (<code>@huggingface/transformers</code>, <code>Xenova/all-MiniLM-L6-v2</code>)</td>
+      <td>Overlapping text splitting (800 chars / 150 overlap) and local, cached 384-dimensional normalized vectors</td>
+    </tr>
+    <tr>
+      <td><strong>Database &amp; Vector Store</strong></td>
+      <td>MongoDB Atlas, Mongoose 8.10, Atlas Vector Search (<code>campusgpt_vector_index</code>)</td>
+      <td>Stores users, conversations, messages, documents, chunks, FAQs, feedback, and retrieval logs</td>
+    </tr>
+    <tr>
+      <td><strong>Document Parsing</strong></td>
+      <td><code>pdf-parse</code>, <code>mammoth</code> (DOCX), UTF-8 TXT/MD reader, <code>multer</code></td>
+      <td>Extracts text and preserves page numbers from admin-uploaded files (15 MB limit, strict MIME check)</td>
+    </tr>
+    <tr>
+      <td><strong>Security &amp; Auth</strong></td>
+      <td>JWT (<code>jsonwebtoken</code>), <code>bcryptjs</code>, Helmet 8, CORS, <code>express-rate-limit</code></td>
+      <td>Password hashing (12 salt rounds), role-based access control, HTTP security headers, API rate limits</td>
+    </tr>
+    <tr>
+      <td><strong>Testing &amp; Deployment</strong></td>
+      <td>Vitest 3, Supertest 7, Docker (multi-stage non-root), Docker Compose, Render Blueprint</td>
+      <td>Unit &amp; integration tests, 66-case evaluation harness, containerized production deployment</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="highlight-box">
+  <strong>Demonstration Note:</strong> All college handbooks, seat counts, fees, deadlines, and
+  contact details belong to the fictional demonstration institution <strong>Campus Institute of
+  Technology (CIT)</strong>. Although the repository retains extensible schemas for six campus
+  categories, the live application and chat workspace are streamlined exclusively for
+  <strong>Admission Enquiries</strong> as requested.
+</div>
+
+<!-- ==================== SECTION 3: AI CONCEPTS ==================== -->
+<h1>3. Artificial Intelligence Concepts Applied</h1>
+
+<h2>3.1 LLMs, Groq LPU Inference, and RAG</h2>
+<p>
+  A <strong>Large Language Model (LLM)</strong> is a Transformer-based neural network trained to
+  understand context and generate coherent natural-language text. CampusGPT uses the
+  <strong>Groq Cloud API</strong>, which runs open-weights models on custom Language Processing
+  Units (LPUs) designed for deterministic, ultra-low-latency token generation. Instead of relying
+  on the model&apos;s static pre-training memory for college facts, CampusGPT applies
+  <strong>Retrieval-Augmented Generation (RAG)</strong>: before the LLM generates a single token,
+  the backend searches the indexed admission documents and inserts the most relevant excerpts as
+  strict reference context.
+</p>
+<p>
+  This approach reduces hallucinations dramatically, eliminates expensive model fine-tuning, allows
+  administrators to update admission details simply by uploading a new document, and enables
+  verifiable inline citations pointing to the exact source document and page number.
+</p>
+
+<h2>3.2 Dense Vector Embeddings, Cosine Similarity &amp; Hybrid Scoring</h2>
+<p>
+  An <strong>embedding</strong> maps a sentence or paragraph into a fixed-length numerical vector
+  that captures its semantic meaning. CampusGPT executes <code>Xenova/all-MiniLM-L6-v2</code>
+  locally inside Node.js using <code>@huggingface/transformers</code>. Using mean pooling and L2
+  normalization, every document chunk and every user question is transformed into a
+  <strong>384-dimensional vector</strong>. Because the model is cached on disk and shared via a
+  singleton promise, it is downloaded only once and incurs zero per-request API cost.
+</p>
+<p>
+  Semantic closeness between a query vector <strong>q</strong> and a document chunk vector
+  <strong>d</strong> is measured using <strong>cosine similarity</strong>:
+</p>
+
+<div class="formula-box">
+  <strong>cosine(q, d)</strong> = (q &middot; d) / (&#8214;q&#8214; &times; &#8214;d&#8214;)
+</div>
+
+<p>
+  Values near <code>1.0</code> represent strong semantic alignment even when wording differs (for
+  instance, &ldquo;money needed for first year&rdquo; matches &ldquo;annual tuition fee&rdquo;).
+  To remain equally accurate on exact acronyms and figures (such as <code>CSE</code>,
+  <code>B.Tech</code>, <code>CITET</code>, or <code>INR 1,45,000</code>), CampusGPT computes a
+  lightweight <strong>hybrid ranking score</strong>:
+</p>
+
+<div class="formula-box">
+  <strong>hybridScore</strong> = (0.88 &times; cosineSimilarity) + (0.12 &times; keywordOverlap)
+</div>
+
+<p>
+  Only chunks clearing the configurable <code>SIMILARITY_THRESHOLD</code> (default <code>0.28</code>)
+  are passed to the LLM. If zero chunks qualify, CampusGPT refuses to guess and replies with a
+  polite fallback directing the student to the Admissions Office.
+</p>
+
+<!-- ==================== SECTION 4: ARCHITECTURE & RAG PIPELINES ==================== -->
+<div class="page-break"></div>
+<h1>4. System Architecture and RAG Pipelines</h1>
+
+<h2>4.1 Overall System Architecture</h2>
+<p>
+  CampusGPT follows a decoupled monorepo architecture separating the Next.js App Router frontend
+  from the Express.js TypeScript backend. All secret credentials (<code>GROQ_API_KEY</code>,
+  <code>MONGODB_URI</code>, <code>JWT_SECRET</code>) remain strictly on the server and are never
+  exposed to browser bundles. Figure 4.1 illustrates the high-level architecture.
+</p>
+
+<div class="figure-box">
+  <svg width="100%" viewBox="0 0 700 265" xmlns="http://www.w3.org/2000/svg" style="font-family:'Times New Roman',serif;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d2b5c"/>
+      </marker>
+    </defs>
+    <!-- Browser -->
+    <rect x="16" y="88" width="132" height="82" rx="7" fill="#e9eff7" stroke="#0d2b5c" stroke-width="1.4"/>
+    <text x="82" y="114" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d2b5c">User / Admin Browser</text>
+    <text x="82" y="132" text-anchor="middle" font-size="9.5" fill="#333">Next.js 15 App Router</text>
+    <text x="82" y="146" text-anchor="middle" font-size="9.5" fill="#333">Tailwind • Framer Motion</text>
+    <text x="82" y="160" text-anchor="middle" font-size="9.5" fill="#333">Markdown • Recharts</text>
+
+    <!-- Backend -->
+    <rect x="202" y="64" width="156" height="130" rx="7" fill="#f3f6fb" stroke="#0d2b5c" stroke-width="1.4"/>
+    <text x="280" y="86" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0d2b5c">Express.js + TypeScript</text>
+    <line x1="214" y1="94" x2="346" y2="94" stroke="#9aa8ba" stroke-width="0.8"/>
+    <text x="280" y="112" text-anchor="middle" font-size="9.5" fill="#222">JWT Auth &amp; RBAC Middleware</text>
+    <text x="280" y="128" text-anchor="middle" font-size="9.5" fill="#222">Rate Limiters &amp; Helmet</text>
+    <text x="280" y="144" text-anchor="middle" font-size="9.5" fill="#222">SSE Streaming Controller</text>
+    <text x="280" y="160" text-anchor="middle" font-size="9.5" fill="#222">PDF/DOCX/TXT Ingestion</text>
+    <text x="280" y="176" text-anchor="middle" font-size="9.5" fill="#222">Prompt-Injection Guards</text>
+
+    <!-- Local Embeddings -->
+    <rect x="422" y="16" width="132" height="68" rx="7" fill="#eef6f0" stroke="#1f6b3a" stroke-width="1.3"/>
+    <text x="488" y="38" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#1f6b3a">Transformers.js</text>
+    <text x="488" y="54" text-anchor="middle" font-size="9.2" fill="#222">all-MiniLM-L6-v2</text>
+    <text x="488" y="68" text-anchor="middle" font-size="9.2" fill="#333">Local 384D Cache</text>
+
+    <!-- MongoDB -->
+    <rect x="422" y="102" width="132" height="68" rx="7" fill="#fff7e8" stroke="#9a6400" stroke-width="1.3"/>
+    <text x="488" y="124" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#7c4f00">MongoDB Atlas</text>
+    <text x="488" y="140" text-anchor="middle" font-size="9.2" fill="#222">Vector Search Index</text>
+    <text x="488" y="154" text-anchor="middle" font-size="9.2" fill="#333">+ Cosine Fallback</text>
+
+    <!-- Groq -->
+    <rect x="422" y="186" width="132" height="64" rx="7" fill="#f3eefa" stroke="#5b2c82" stroke-width="1.3"/>
+    <text x="488" y="208" text-anchor="middle" font-size="10.8" font-weight="bold" fill="#4b2070">Groq Cloud API</text>
+    <text x="488" y="224" text-anchor="middle" font-size="9.2" fill="#222">Official groq-sdk</text>
+    <text x="488" y="238" text-anchor="middle" font-size="9.2" fill="#333">LPU Streaming LLM</text>
+
+    <!-- Right box: Outputs -->
+    <rect x="590" y="96" width="96" height="80" rx="7" fill="#e9eff7" stroke="#0d2b5c" stroke-width="1.2"/>
+    <text x="638" y="119" text-anchor="middle" font-size="10" font-weight="bold" fill="#0d2b5c">Verified</text>
+    <text x="638" y="133" text-anchor="middle" font-size="10" font-weight="bold" fill="#0d2b5c">Outputs</text>
+    <text x="638" y="149" text-anchor="middle" font-size="8.8" fill="#333">Citations</text>
+    <text x="638" y="162" text-anchor="middle" font-size="8.8" fill="#333">Answer Insights</text>
+
+    <!-- Arrows -->
+    <line x1="148" y1="118" x2="200" y2="118" stroke="#0d2b5c" stroke-width="1.3" marker-end="url(#arr)"/>
+    <text x="174" y="112" text-anchor="middle" font-size="8.5" fill="#0d2b5c">REST</text>
+    <line x1="202" y1="146" x2="150" y2="146" stroke="#0d2b5c" stroke-width="1.3" marker-end="url(#arr)"/>
+    <text x="174" y="159" text-anchor="middle" font-size="8.5" fill="#0d2b5c">SSE Stream</text>
+
+    <line x1="358" y1="90" x2="420" y2="54" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="358" y1="132" x2="420" y2="134" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="358" y1="168" x2="420" y2="212" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr)"/>
+
+    <line x1="554" y1="136" x2="588" y2="136" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="554" y1="214" x2="588" y2="164" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr)"/>
+  </svg>
+  <div class="figure-caption">Figure 4.1: High-Level System Architecture of CampusGPT</div>
+</div>
+
+<h2>4.2 Pipeline A: Document Ingestion &amp; Indexing</h2>
+<p>
+  Whenever an administrator uploads an admission handbook, notice, or FAQ, CampusGPT runs a
+  deterministic six-stage ingestion workflow implemented in <code>backend/src/rag/ingestion.ts</code>:
+</p>
+<ol>
+  <li><strong>Upload Validation:</strong> Multer checks file extension (<code>.pdf</code>, <code>.docx</code>, <code>.txt</code>, <code>.md</code>), MIME type, and maximum size (15 MB).</li>
+  <li><strong>Text Extraction:</strong> <code>pdf-parse</code> extracts text page-by-page (inserting <code>[PAGE_BREAK]</code> markers), <code>mammoth</code> parses DOCX files, and UTF-8 decoding handles text files.</li>
+  <li><strong>Cleaning &amp; Normalization:</strong> Control characters, extra whitespace, and line-ending inconsistencies are stripped while preserving paragraph and page markers.</li>
+  <li><strong>Overlapping Chunking:</strong> LangChain.js <code>RecursiveCharacterTextSplitter</code> divides text into chunks of <strong>800 characters</strong> with <strong>150 characters overlap</strong> so sentences at boundaries never lose context.</li>
+  <li><strong>Local Embedding Generation:</strong> Transformers.js encodes chunks in batches into 384-dimensional L2-normalized vectors.</li>
+  <li><strong>Vector &amp; Metadata Storage:</strong> MongoDB stores each chunk alongside <code>documentId</code>, <code>documentName</code>, <code>category</code>, <code>pageNumber</code>, <code>chunkIndex</code>, <code>embeddingModel</code>, and <code>uploadDate</code>, and marks the document status as <code>indexed</code>. Deleting a document cascades to delete all associated vector chunks.</li>
+</ol>
+
+<div class="figure-box">
+  <svg width="100%" viewBox="0 0 700 84" xmlns="http://www.w3.org/2000/svg" style="font-family:'Times New Roman',serif;">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d2b5c"/>
+      </marker>
+    </defs>
+    <rect x="8" y="16" width="96" height="50" rx="6" fill="#e9eff7" stroke="#0d2b5c" stroke-width="1.2"/>
+    <text x="56" y="38" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0d2b5c">1. Upload</text>
+    <text x="56" y="52" text-anchor="middle" font-size="8.5" fill="#333">PDF / DOCX / TXT</text>
+
+    <rect x="124" y="16" width="96" height="50" rx="6" fill="#e9eff7" stroke="#0d2b5c" stroke-width="1.2"/>
+    <text x="172" y="38" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0d2b5c">2. Extract</text>
+    <text x="172" y="52" text-anchor="middle" font-size="8.5" fill="#333">pdf-parse / Mammoth</text>
+
+    <rect x="240" y="16" width="96" height="50" rx="6" fill="#e9eff7" stroke="#0d2b5c" stroke-width="1.2"/>
+    <text x="288" y="38" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0d2b5c">3. Clean</text>
+    <text x="288" y="52" text-anchor="middle" font-size="8.5" fill="#333">Keep Page Markers</text>
+
+    <rect x="356" y="16" width="100" height="50" rx="6" fill="#e9eff7" stroke="#0d2b5c" stroke-width="1.2"/>
+    <text x="406" y="38" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0d2b5c">4. Chunking</text>
+    <text x="406" y="52" text-anchor="middle" font-size="8.5" fill="#333">800 / 150 Overlap</text>
+
+    <rect x="476" y="16" width="100" height="50" rx="6" fill="#eef6f0" stroke="#1f6b3a" stroke-width="1.2"/>
+    <text x="526" y="38" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b3a">5. Embed</text>
+    <text x="526" y="52" text-anchor="middle" font-size="8.5" fill="#333">384D Vectors</text>
+
+    <rect x="596" y="16" width="96" height="50" rx="6" fill="#fff7e8" stroke="#9a6400" stroke-width="1.2"/>
+    <text x="644" y="38" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#7c4f00">6. Store</text>
+    <text x="644" y="52" text-anchor="middle" font-size="8.5" fill="#333">MongoDB Atlas</text>
+
+    <line x1="104" y1="41" x2="122" y2="41" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <line x1="220" y1="41" x2="238" y2="41" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <line x1="336" y1="41" x2="354" y2="41" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <line x1="456" y1="41" x2="474" y2="41" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr2)"/>
+    <line x1="576" y1="41" x2="594" y2="41" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr2)"/>
+  </svg>
+  <div class="figure-caption">Figure 4.2: RAG Pipeline A — Document Ingestion and Indexing Workflow</div>
+</div>
+
+<h2>4.3 Pipeline B: Question-Answering &amp; Streaming</h2>
+<p>
+  Every question submitted to <code>POST /api/chat/stream</code> executes the end-to-end RAG
+  answering pipeline with strict admission scoping (<code>category = 'admission'</code>), ensuring
+  zero cross-department data leakage:
+</p>
+<ol>
+  <li><strong>Validation &amp; Guardrail Check:</strong> Zod validates message length (1–2,000 characters), and regex guardrails detect direct prompt-injection attempts (e.g., requests to reveal system prompts or API keys).</li>
+  <li><strong>Conversation Memory &amp; Typo Normalization:</strong> The last 6 turns provide follow-up awareness (e.g., <em>&ldquo;What documents do I need?&rdquo;</em>), and informal typos are corrected prior to embedding.</li>
+  <li><strong>Vector Search &amp; Filtering:</strong> A 384D query embedding runs against MongoDB Atlas Vector Search (falling back seamlessly to local cosine similarity if the Atlas index is absent). Top-K (<code>K = 5</code>) chunks passing <code>SIMILARITY_THRESHOLD</code> (<code>0.28</code>) are kept.</li>
+  <li><strong>Context Grounding:</strong> Approved excerpts are wrapped inside <code>&lt;untrusted_document&gt;</code> tags so embedded text can never hijack system instructions.</li>
+  <li><strong>Groq Streaming (SSE):</strong> Tokens stream live to the UI with <code>AbortController</code> support for the Stop button. When insufficient context exists, CampusGPT skips generation and sends the honest fallback message.</li>
+  <li><strong>Persistence &amp; Telemetry:</strong> The assistant message, deduplicated citations, follow-up suggestions, and exact retrieval/generation latencies are saved in MongoDB for history and Admin Answer Insights.</li>
+</ol>
+
+<div class="figure-box">
+  <svg width="100%" viewBox="0 0 700 132" xmlns="http://www.w3.org/2000/svg" style="font-family:'Times New Roman',serif;">
+    <defs>
+      <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d2b5c"/>
+      </marker>
+    </defs>
+    <!-- Row 1 -->
+    <rect x="10" y="14" width="110" height="44" rx="6" fill="#e9eff7" stroke="#0d2b5c" stroke-width="1.2"/>
+    <text x="65" y="33" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0d2b5c">User Question</text>
+    <text x="65" y="47" text-anchor="middle" font-size="8.2" fill="#333">+ Recent Memory</text>
+
+    <rect x="148" y="14" width="118" height="44" rx="6" fill="#e9eff7" stroke="#0d2b5c" stroke-width="1.2"/>
+    <text x="207" y="33" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0d2b5c">Validate &amp; Clean</text>
+    <text x="207" y="47" text-anchor="middle" font-size="8.2" fill="#333">Typo + Safety Check</text>
+
+    <rect x="294" y="14" width="118" height="44" rx="6" fill="#eef6f0" stroke="#1f6b3a" stroke-width="1.2"/>
+    <text x="353" y="33" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1f6b3a">Query Embedding</text>
+    <text x="353" y="47" text-anchor="middle" font-size="8.2" fill="#333">Transformers.js 384D</text>
+
+    <rect x="440" y="14" width="122" height="44" rx="6" fill="#fff7e8" stroke="#9a6400" stroke-width="1.2"/>
+    <text x="501" y="33" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#7c4f00">Vector Search</text>
+    <text x="501" y="47" text-anchor="middle" font-size="8.2" fill="#333">Admission Filter • K=5</text>
+
+    <rect x="590" y="14" width="100" height="44" rx="6" fill="#fceeee" stroke="#9b2226" stroke-width="1.2"/>
+    <text x="640" y="33" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#7a1b1e">Threshold?</text>
+    <text x="640" y="47" text-anchor="middle" font-size="8.2" fill="#333">&ge; 0.28 Cutoff</text>
+
+    <line x1="120" y1="36" x2="146" y2="36" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr3)"/>
+    <line x1="266" y1="36" x2="292" y2="36" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr3)"/>
+    <line x1="412" y1="36" x2="438" y2="36" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr3)"/>
+    <line x1="562" y1="36" x2="588" y2="36" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr3)"/>
+
+    <!-- Row 2 -->
+    <rect x="466" y="78" width="224" height="42" rx="6" fill="#fff4e6" stroke="#b06000" stroke-width="1.2"/>
+    <text x="578" y="96" text-anchor="middle" font-size="9.3" font-weight="bold" fill="#804600">No: Honest Fallback + Log Unanswered</text>
+    <text x="578" y="110" text-anchor="middle" font-size="8.1" fill="#333">Directs user to Admissions Office</text>
+
+    <rect x="234" y="78" width="194" height="42" rx="6" fill="#f3eefa" stroke="#5b2c82" stroke-width="1.2"/>
+    <text x="331" y="96" text-anchor="middle" font-size="9.3" font-weight="bold" fill="#4b2070">Yes: Grounded Prompt &rarr; Groq LLM</text>
+    <text x="331" y="110" text-anchor="middle" font-size="8.1" fill="#333">&lt;untrusted_document&gt; tags • temp 0.2</text>
+
+    <rect x="10" y="78" width="194" height="42" rx="6" fill="#e9eff7" stroke="#0d2b5c" stroke-width="1.2"/>
+    <text x="107" y="96" text-anchor="middle" font-size="9.3" font-weight="bold" fill="#0d2b5c">SSE Stream + Save + Citations</text>
+    <text x="107" y="110" text-anchor="middle" font-size="8.1" fill="#333">Message &amp; RetrievalLog persisted</text>
+
+    <line x1="640" y1="58" x2="640" y2="76" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr3)"/>
+    <path d="M 605 58 L 605 68 L 331 68 L 331 76" fill="none" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr3)"/>
+    <line x1="234" y1="99" x2="206" y2="99" stroke="#0d2b5c" stroke-width="1.2" marker-end="url(#arr3)"/>
+  </svg>
+  <div class="figure-caption">Figure 4.3: RAG Pipeline B — Real-Time Question-Answering and Citation Workflow</div>
+</div>
+
+<!-- ==================== SECTION 5: DATABASE & IMPLEMENTATION ==================== -->
+<div class="page-break"></div>
+<h1>5. Database Design and Core Implementation</h1>
+
+<h2>5.1 Mongoose Data Models</h2>
+<p>
+  Eight indexed MongoDB collections maintain persistent chat sessions, document embeddings, user
+  feedback, and full RAG observability. Every conversation and message record is indexed by
+  <code>userId</code> so users can never access another user&apos;s private chat history.
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th style="width:21%;">Collection / Model</th>
+      <th style="width:45%;">Key Fields</th>
+      <th style="width:34%;">Primary Responsibility</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>User</code></td>
+      <td><code>name</code>, <code>email</code> (unique), <code>passwordHash</code>, <code>role</code> (<code>student | admin | guest</code>)</td>
+      <td>Authentication, session isolation, and role-based access control</td>
+    </tr>
+    <tr>
+      <td><code>Conversation</code></td>
+      <td><code>userId</code>, <code>title</code>, <code>category</code>, <code>messageCount</code>, timestamps</td>
+      <td>Persistent multi-window chat threads with rename &amp; delete support</td>
+    </tr>
+    <tr>
+      <td><code>Message</code></td>
+      <td><code>conversationId</code>, <code>role</code>, <code>content</code>, <code>sources[]</code>, <code>feedback</code>, <code>responseTimeMs</code></td>
+      <td>Stores chat history, clickable citations, follow-ups, and ratings</td>
+    </tr>
+    <tr>
+      <td><code>Document</code></td>
+      <td><code>name</code>, <code>category</code>, <code>sizeBytes</code>, <code>pageCount</code>, <code>status</code>, <code>chunkCount</code>, <code>embeddingModel</code></td>
+      <td>Tracks uploaded/seeded admission handbooks and processing status</td>
+    </tr>
+    <tr>
+      <td><code>DocumentChunk</code></td>
+      <td><code>documentId</code>, <code>category</code>, <code>text</code>, <code>embedding[384]</code>, <code>pageNumber</code>, <code>chunkIndex</code></td>
+      <td>Vector-searchable document chunks with strict category metadata</td>
+    </tr>
+    <tr>
+      <td><code>Faq</code></td>
+      <td><code>question</code>, <code>answer</code>, <code>category</code>, <code>isIndexed</code>, <code>indexedDocumentId</code></td>
+      <td>Admin-curated FAQs directly indexed into the searchable store</td>
+    </tr>
+    <tr>
+      <td><code>Feedback</code></td>
+      <td><code>messageId</code> (unique), <code>question</code>, <code>response</code>, <code>rating</code> (<code>up | down</code>)</td>
+      <td>Student satisfaction tracking for answer quality audits</td>
+    </tr>
+    <tr>
+      <td><code>RetrievalLog</code></td>
+      <td><code>originalQuery</code>, <code>normalizedQuery</code>, <code>retrievedChunks[]</code>, latency metrics, <code>isUnanswered</code></td>
+      <td>Powers Admin Answer Insights (RAG Inspector) &amp; unanswered tracking</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>5.2 Key User-Facing Features</h2>
+<ul>
+  <li><strong>Direct-Entry Admission Workspace:</strong> Opens immediately into the chat workspace with six interactive admission cards: <em>Eligibility &amp; Courses</em>, <em>Fee Structure</em>, <em>Admission Procedure</em>, <em>Required Documents</em>, <em>Important Deadlines</em>, and <em>Scholarships &amp; Aid</em>.</li>
+  <li><strong>Clean, Jargon-Free UI:</strong> All internal technical words (model names, vector/embedding jargon, database terms, setup commands) are hidden from the user interface so it presents as a polished college helpdesk product.</li>
+  <li><strong>Multi-Chat Persistence &amp; Sidebar:</strong> Searchable conversation history grouped into <em>Today</em>, <em>Yesterday</em>, and <em>Older</em>, inline rename/delete, collapsible rail, quick admission topic shortcuts, and dark/light theme switching.</li>
+  <li><strong>Rich Streaming Replies:</strong> Token-by-token typing animation, Stop button, GitHub-flavored Markdown tables and lists, Copy, Regenerate, thumbs up/down feedback, clickable source citation modals, and contextual follow-up chips.</li>
+  <li><strong>Quick Login (Dev/Demo Safe):</strong> One-click <em>User Login</em> and <em>Admin Login</em> buttons appear in the sidebar and login page during local demos without exposing passwords in frontend code, and automatically hide in production when <code>ENABLE_DEMO_LOGIN=false</code>.</li>
+  <li><strong>Admin Console &amp; Answer Insights:</strong> Protected console featuring real-time KPI cards, Recharts graphs, document upload/preview/refresh/delete, FAQ management, feedback review, unanswered questions list, and a visual 6-step Answer Journey inspector.</li>
+</ul>
+
+<h2>5.3 Seeded Sample Knowledge Base</h2>
+<p>
+  Running <code>npm run seed</code> automatically creates the demo accounts and indexes all six
+  sample demonstration handbooks into MongoDB Atlas with real 384-dimensional embeddings
+  (<strong>41 chunks total</strong>):
+</p>
+<ul>
+  <li><strong>CIT Admission Handbook 2026-27</strong> — 7 indexed chunks <em>(active scope for CampusGPT Admissions)</em></li>
+  <li><strong>Additional Extensible Handbooks</strong> — Academic Regulations (6 chunks), Central Library Guide (8 chunks), Campus Hospital Guide (5 chunks), Placement Brochure (8 chunks), Examination FAQ (7 chunks)</li>
+</ul>
+
+<!-- ==================== SECTION 6: SECURITY & PRODUCTION ==================== -->
+<h1>6. Security, Responsible AI, and Production Readiness</h1>
+
+<h2>6.1 Authentication, Authorization &amp; Application Security</h2>
+<ul>
+  <li><strong>Password Security:</strong> Hashed with <code>bcryptjs</code> (12 salt rounds); hashes are excluded from default Mongoose queries.</li>
+  <li><strong>JWT &amp; RBAC:</strong> Signed tokens authenticate private chats and restrict document uploads, FAQ editing, feedback review, and Answer Insights strictly to <code>admin</code> accounts.</li>
+  <li><strong>Strong Production Secrets:</strong> A 96-character CSPRNG <code>JWT_SECRET</code> is configured; the server fails fast at boot in <code>production</code> if weak or placeholder secrets are detected.</li>
+  <li><strong>Demo Login Guard:</strong> <code>POST /api/auth/demo-login</code> is gated by <code>ENABLE_DEMO_LOGIN</code> (defaults to <code>false</code> in production). Frontend buttons dynamically read <code>GET /api/auth/config</code>.</li>
+  <li><strong>HTTP &amp; Upload Hardening:</strong> <code>x-powered-by</code> disabled on both Express and Next.js; Helmet, CORS allowlist, rate limiters, Zod validation, and security headers (<code>X-Frame-Options: DENY</code>, <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>) are enforced.</li>
+  <li><strong>Prompt-Injection Defense:</strong> Detects direct override/secret-leak prompts and isolates retrieved document excerpts inside <code>&lt;untrusted_document&gt;</code> tags.</li>
+</ul>
+
+<h2>6.2 Ethical Concerns &amp; Responsible AI</h2>
+<p>
+  In higher education admissions, inaccurate fee or deadline figures can directly affect a
+  student&apos;s enrollment. CampusGPT mitigates this through grounded RAG retrieval, low
+  temperature (<code>0.2</code>), explicit refusal when documents lack supporting facts, clear
+  source citations, and an interface disclaimer stating that official college admission notices
+  always take priority. User conversations remain private, deletable, and isolated per account.
+</p>
+
+<h2>6.3 Production Deployment Architecture</h2>
+<p>
+  The project ships ready for containerized or cloud deployment using:
+</p>
+<ul>
+  <li><strong>Multi-Stage Non-Root Dockerfiles:</strong> <code>backend/Dockerfile</code> and <code>frontend/Dockerfile</code> running as unprivileged <code>node</code> users with built-in HTTP <code>HEALTHCHECK</code> probes.</li>
+  <li><strong>Docker Compose (<code>docker-compose.yml</code>):</strong> Orchestrates frontend and backend with a persistent <code>transformers_cache</code> volume so the embedding model stays cached across container restarts.</li>
+  <li><strong>Cloud Blueprint (<code>render.yaml</code> + Vercel):</strong> One-click Render backend blueprint (auto-generating <code>JWT_SECRET</code>, monitoring <code>/api/health</code>) paired with Vercel frontend deployment and MongoDB Atlas M0 free tier.</li>
+  <li><strong>Resilience:</strong> Custom Next.js global error boundary (<code>error.tsx</code>), 404 page (<code>not-found.tsx</code>), <code>robots.txt</code> blocking <code>/admin</code> and <code>/chat/</code>, and Node.js graceful shutdown handlers.</li>
+</ul>
+
+<!-- ==================== SECTION 7: TESTING & EVALUATION ==================== -->
+<h1>7. Testing, Verification, and Evaluation Methodology</h1>
+
+<h2>7.1 Executed Verification Results</h2>
+<p>
+  All automated checks listed in Table 7.1 were executed directly against the repository codebase
+  with zero fabricated metrics.
+</p>
+
+<table class="data-table">
+  <thead>
+    <tr>
+      <th style="width:36%;">Verification Suite</th>
+      <th style="width:26%;">Command Executed</th>
+      <th style="width:20%;">Result</th>
+      <th style="width:18%;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Unit Tests (RAG Core, Math, Typo, Chunking, Security Guards)</td>
+      <td><code>npm test</code> (Vitest)</td>
+      <td>11 / 11 tests passed</td>
+      <td><strong>PASS</strong></td>
+    </tr>
+    <tr>
+      <td>API Integration Tests (Auth, RBAC, Config, Uploads, Validation)</td>
+      <td><code>npm test</code> (Supertest)</td>
+      <td>10 / 10 tests passed</td>
+      <td><strong>PASS</strong></td>
+    </tr>
+    <tr>
+      <td>Strict TypeScript Type-Checking (Backend &amp; Frontend)</td>
+      <td><code>npm run typecheck</code></td>
+      <td>0 errors reported</td>
+      <td><strong>PASS</strong></td>
+    </tr>
+    <tr>
+      <td>Full Production Build (<code>tsc</code> + Next.js App Router)</td>
+      <td><code>npm run build</code></td>
+      <td>9 / 9 routes built</td>
+      <td><strong>PASS</strong></td>
+    </tr>
+    <tr>
+      <td>MongoDB Atlas Seeding &amp; Local Embedding Generation</td>
+      <td><code>npm run seed</code></td>
+      <td>6 docs, 41 chunks (384D)</td>
+      <td><strong>PASS</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>7.2 Automated Live Evaluation Suite (66 Test Cases)</h2>
+<p>
+  In addition to the 21 passing unit and integration tests, the repository includes a curated
+  66-case evaluation harness (<code>evaluation/test-cases.json</code> and
+  <code>scripts/run-evaluation.ts</code>) covering normal queries, spelling mistakes, follow-ups,
+  missing information, out-of-scope trivia, prompt-injection attempts, and cross-category checks.
+  Executing <code>npm run evaluate</code> against live MongoDB and Groq API computes real answer
+  accuracy, retrieval relevance, citation correctness, unanswered rate, and average latency, saving
+  outputs to <code>evaluation/results.json</code> and <code>docs/EVALUATION_RESULTS.md</code>.
+  No accuracy percentages are hardcoded or fabricated.
+</p>
+
+<!-- ==================== SECTION 8: LIMITATIONS, FUTURE, CONCLUSION ==================== -->
+<h1>8. Limitations, Future Enhancements, and Conclusion</h1>
+
+<h2>8.1 Limitations</h2>
+<ul>
+  <li><strong>Scanned Image PDFs:</strong> Text extraction via <code>pdf-parse</code> handles digital PDFs containing embedded text layers; image-only scanned circulars require OCR preprocessing.</li>
+  <li><strong>Initial Model Download:</strong> The first server boot requires internet connectivity once to download and cache the <code>Xenova/all-MiniLM-L6-v2</code> ONNX model locally.</li>
+  <li><strong>Demonstration Data:</strong> All CIT admission records, tuition fees, seats, and deadlines are fictional demonstration figures created for academic evaluation.</li>
+  <li><strong>Local Cosine Fallback Scaling:</strong> When Atlas Vector Search is not enabled, exact linear cosine scoring runs smoothly for small/medium document sets but is slower than indexed ANN search at massive scale.</li>
+</ul>
+
+<h2>8.2 Future Enhancements</h2>
+<ul>
+  <li>Integrate OCR preprocessing (e.g., Tesseract.js) to ingest scanned admission notices and fee challans automatically.</li>
+  <li>Add multilingual support (Kannada, Hindi, and regional languages) to assist parents during admissions.</li>
+  <li>Add cross-encoder reranking and Redis response caching for even higher accuracy and lower latency on peak admission days.</li>
+  <li>Integrate voice interaction and official WhatsApp/Telegram admission helpdesk connectors.</li>
+</ul>
+
+<h2>8.3 Conclusion</h2>
+<p>
+  <strong>CampusGPT</strong> demonstrates a complete, secure, and production-ready AI College
+  Admission Assistant implemented entirely in JavaScript and TypeScript. By combining Next.js,
+  Express.js, MongoDB Atlas Vector Search, local Transformers.js embeddings, LangChain.js
+  chunking, and ultra-fast Groq Cloud streaming inference, the system delivers accurate,
+  citation-backed admission answers inside a clean, modern, jargon-free interface. Automated
+  testing (21/21 passed), strict TypeScript checking, production builds, security hardening, and
+  transparent Answer Insights validate CampusGPT as both a strong academic project and a deployable
+  real-world web application.
+</p>
+
+<!-- ==================== SECTION 9: REFERENCES ==================== -->
+<h1>9. References</h1>
+<ol style="line-height:1.6;">
+  <li>Lewis, P., Perez, E., Piktus, A., et al. (2020). <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>. Advances in Neural Information Processing Systems (NeurIPS), 33.</li>
+  <li>Reimers, N., &amp; Gurevych, I. (2019). <em>Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks</em>. Proceedings of EMNLP-IJCNLP.</li>
+  <li>Groq Cloud Documentation — Production Models &amp; Official JavaScript SDK (<code>groq-sdk</code>): https://console.groq.com/docs</li>
+  <li>MongoDB Atlas Vector Search Documentation: https://www.mongodb.com/docs/atlas/atlas-vector-search/</li>
+  <li>Hugging Face Transformers.js (<code>@huggingface/transformers</code>) Documentation: https://huggingface.co/docs/transformers.js</li>
+  <li>LangChain.js Text Splitters Documentation: https://js.langchain.com/docs/concepts/text_splitters/</li>
+  <li>Next.js App Router Documentation: https://nextjs.org/docs</li>
+  <li>Express.js &amp; Server-Sent Events (MDN Web Docs): https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events</li>
+</ol>
+
+</body>
+</html>

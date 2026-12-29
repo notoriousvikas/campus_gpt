@@ -1,0 +1,67 @@
+[Page 1]
+CAMPUS INSTITUTE OF TECHNOLOGY (CIT)
+ADMISSION HANDBOOK 2026-27
+(FICTIONAL DEMONSTRATION DATA FOR ACADEMIC PROJECT)
+
+1. Programs Offered and Seat Intake
+Campus Institute of Technology (CIT) offers the following full-time undergraduate and postgraduate programs:
+- B.Tech in Computer Science and Engineering (CSE): 4 years, 180 seats
+- B.Tech in Artificial Intelligence and Data Science (AI&DS): 4 years, 120 seats
+- B.Tech in Electronics and Communication Engineering (ECE): 4 years, 120 seats
+- B.Tech in Mechanical Engineering (ME): 4 years, 60 seats
+- M.Tech in Computer Science and Engineering: 2 years, 30 seats
+- MCA (Master of Computer Applications): 2 years, 60 seats
+- MBA (Master of Business Administration): 2 years, 60 seats
+
+2. Admission Eligibility Criteria
+- B.Tech Programs: Candidates must have passed Class 12 (10+2) or equivalent with Physics, Mathematics, and Chemistry/Computer Science with a minimum aggregate of 60% marks (55% for reserved category applicants). Valid score in JEE Main or CIT Entrance Test (CITET) is required.
+- M.Tech Programs: B.E./B.Tech in a relevant branch with at least 60% aggregate marks and a valid GATE score (preferred) or CIT PG entrance score.
+- MCA Program: Bachelor's degree in BCA/B.Sc. (CS/IT) or any graduate degree with Mathematics at 10+2 or graduation level, with at least 55% aggregate marks.
+- MBA Program: Bachelor's degree in any discipline with minimum 55% marks and valid CAT/MAT/CMAT score.
+
+[Page 2]
+3. Admission Procedure
+Step 1: Register online on the CIT Admissions Portal (admissions.cit-demo.edu) and pay the non-refundable application fee of INR 1,000.
+Step 2: Upload scanned copies of academic transcripts, entrance exam scorecard, and ID proof.
+Step 3: Merit list publication and online counseling seat allotment based on entrance rank.
+Step 4: Report in person to the Admissions Office with original documents for verification.
+Step 5: Pay the first-semester tuition fee to confirm seat allotment and receive the CIT Student ID.
+
+4. Important Admission Deadlines (Tentative Demonstration Dates)
+- Online Application Opens: March 15, 2026
+- Last Date to Submit B.Tech Application: June 20, 2026
+- Merit List & Round 1 Counseling: July 2, 2026
+- Document Verification & Fee Payment Window: July 5 to July 15, 2026
+- Orientation & Classes Commence: August 3, 2026
+
+[Page 3]
+5. Annual Fee Structure (Fictional Demo Figures in INR)
+- B.Tech CSE / AI&DS: Tuition INR 1,45,000 per year | Development Fee INR 15,000 | Caution Deposit (one-time, refundable) INR 10,000
+- B.Tech ECE: Tuition INR 1,35,000 per year | Development Fee INR 15,000 | Caution Deposit INR 10,000
+- B.Tech Mechanical: Tuition INR 1,20,000 per year | Development Fee INR 12,000 | Caution Deposit INR 10,000
+- M.Tech / MCA: Tuition INR 95,000 per year | Development Fee INR 10,000
+- MBA: Tuition INR 1,30,000 per year | Development Fee INR 15,000
+- Hostel Accommodation (optional): INR 72,000 per year (Twin-sharing room) plus Mess Charges INR 48,000 per year.
+- Campus Bus Transport (optional): INR 18,000 to INR 28,000 per year depending on route distance.
+
+[Page 4]
+6. Required Documents for Admission Verification
+Candidates must bring originals along with two self-attested photocopies of:
+- Class 10 Marksheet and Passing Certificate (date of birth proof)
+- Class 12 Marksheet and Passing Certificate
+- Entrance Exam Scorecard (JEE Main / CITET / GATE / CAT)
+- Transfer Certificate (TC) and Migration Certificate
+- Character / Conduct Certificate from the previous institution
+- Government Photo ID Proof (Aadhaar / Passport)
+- Category / Caste Certificate (if claiming reservation)
+- Income Certificate (if applying for need-based scholarship)
+- Medical Fitness Certificate
+- Six recent passport-size color photographs
+
+7. Scholarships and Financial Aid
+- CIT Merit Scholarship: 50% tuition waiver for students securing 95%+ in Class 12 or top 5% rank in CITET.
+- Excellence Continuation Scholarship: 25% tuition waiver for students maintaining 9.0+ CGPA with zero backlogs and 85%+ attendance.
+- Need-Based Aid: Up to 40% tuition concession for families with annual income below INR 3,00,000.
+- Sports & Cultural Quota: 20% tuition waiver for national-level medal winners.
+
+Contact: Admissions Office | admissions@cit-demo.edu | +91-80-5550-1001 | Block A, Ground Floor, Mon-Sat 9:00 AM - 5:00 PM.

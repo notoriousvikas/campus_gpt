@@ -1,0 +1,48 @@
+[Page 1]
+CAMPUS INSTITUTE OF TECHNOLOGY (CIT)
+TRAINING AND PLACEMENT CELL INFORMATION BROCHURE 2026
+(FICTIONAL DEMONSTRATION DATA FOR ACADEMIC PROJECT)
+
+1. Placement Eligibility Criteria
+To register for final-year campus recruitment drives conducted by the CIT Training & Placement Cell (TPO), students must satisfy:
+- Minimum CGPA: 6.5 CGPA across completed semesters (some product/dream companies require 7.5+ CGPA).
+- Backlog Rule: Zero active (live) backlogs at the time of registration and interview. Up to 2 cleared historical backlogs are permitted by most IT recruiters.
+- Attendance: At least 75% attendance in mandatory placement training workshops and mock interviews.
+- One-Student-One-Offer Policy: Once a student accepts a regular offer (below INR 8 LPA), they are permitted to apply for "Dream Offers" (INR 8 LPA to INR 15 LPA) and "Super Dream Offers" (above INR 15 LPA). Students holding a Super Dream offer cannot sit for additional drives.
+
+2. Placement Statistics (Fictional 2025-26 Batch Demo Data)
+- Total Eligible Registered Students: 420
+- Total Students Placed: 378 (Placement Rate: 90.0%)
+- Highest Package Offered: INR 34.0 LPA (Software Engineer, CloudCore Systems)
+- Average Package (Overall): INR 8.4 LPA
+- Median Package: INR 7.2 LPA
+- Average Package (B.Tech CSE & AI&DS): INR 10.6 LPA
+- Total Visiting Companies: 68
+- Pre-Placement Offers (PPOs) from Internships: 42
+
+[Page 2]
+3. Prominent Visiting Companies (Fictional + Representative Sectors)
+- Product & Cloud Tech: CloudCore Systems, NovaStack Labs, FinEdge Technologies, ByteForge AI, QuantumGrid
+- IT Services & Consulting: TCS (Ninja & Digital), Infosys (SP/DSE), Wipro Turbo, Accenture, Capgemini, Cognizant
+- Core Electronics & Embedded: SiliconWave Semiconductors, VoltTech Automotive, AeroLink Systems
+- Analytics & Finance: Zenith Analytics, Meridian Capital Tech, DataPulse Solutions
+
+4. Standard Recruitment Process
+Stage 1: Pre-Placement Talk (PPT) — Company presents role, CTC breakdown, location, and bond/policy details.
+Stage 2: Online Aptitude & Coding Assessment — Quantitative aptitude, logical reasoning, SQL/CS fundamentals, and 2-3 DSA coding problems.
+Stage 3: Group Discussion (selected roles, primarily MBA/consulting).
+Stage 4: Technical Interview Rounds (1 to 2 rounds) — Data structures, system design basics, DBMS, OS, and project deep dive.
+Stage 5: HR Interview & Final Offer Letter Rollout.
+
+[Page 3]
+5. Training Programs Offered by CIT TPO
+- Semester 5: Aptitude Foundations, Quantitative Reasoning, Verbal Ability & Business Communication.
+- Semester 6: Intensive DSA & Competitive Coding Bootcamp (120 hours), Resume & LinkedIn Clinics, Git/System Design Workshops.
+- Semester 7: Mock Technical Interviews with Industry Alumni, Company-Specific Sprint Tests, HR Etiquette Sessions.
+
+6. Internship Information
+- Mandatory Summer Internship: All B.Tech students must complete a 6-to-8-week industry or research internship after Semester 6 (carries 2 academic credits).
+- Semester-8 Long Internship: Students who secure approved 6-month internships with stipends may substitute their Semester 8 coursework through TPO approval while completing their Major Project review remotely.
+- Average internship stipend reported in 2025-26: INR 22,000 per month (highest INR 75,000 per month).
+
+Contact: Training & Placement Cell | placements@cit-demo.edu | +91-80-5550-4001 | Block C, Second Floor (Placement Auditorium).
