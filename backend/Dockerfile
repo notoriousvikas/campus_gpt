@@ -20,7 +20,6 @@ COPY --from=builder /app/package.json ./
 COPY --from=builder /app/backend/package.json ./backend/
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/backend/dist ./backend/dist
-COPY sample-documents ./sample-documents
 
 RUN mkdir -p /app/.cache/transformers /app/backend/uploads && chown -R node:node /app
 USER node
