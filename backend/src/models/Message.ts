@@ -13,6 +13,14 @@ export interface IMessageSource {
 
 export type MessageFeedback = 'up' | 'down' | null;
 
+export interface IMessageStep {
+  id: string;
+  label: string;
+  detail?: string;
+  state: 'active' | 'done' | 'warn';
+  durationMs?: number;
+}
+
 export interface IMessage extends MongoDoc {
   conversationId: Types.ObjectId;
   userId: Types.ObjectId;
@@ -20,6 +28,7 @@ export interface IMessage extends MongoDoc {
   content: string;
   category?: CategoryId;
   sources: IMessageSource[];
+  steps: IMessageStep[];
   followUpQuestions: string[];
   feedback: MessageFeedback;
   responseTimeMs?: number;
@@ -38,6 +47,17 @@ const sourceSchema = new Schema<IMessageSource>(
     chunkIndex: { type: Number, required: true },
     excerpt: { type: String, required: true },
     similarityScore: { type: Number },
+  },
+  { _id: false }
+);
+
+const stepSchema = new Schema<IMessageStep>(
+  {
+    id: { type: String, required: true },
+    label: { type: String, required: true },
+    detail: { type: String },
+    state: { type: String, enum: ['active', 'done', 'warn'], default: 'done' },
+    durationMs: { type: Number },
   },
   { _id: false }
 );
@@ -71,6 +91,10 @@ const messageSchema = new Schema<IMessage>(
     },
     sources: {
       type: [sourceSchema],
+      default: [],
+    },
+    steps: {
+      type: [stepSchema],
       default: [],
     },
     followUpQuestions: {

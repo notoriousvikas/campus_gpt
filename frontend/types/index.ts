@@ -27,6 +27,14 @@ export interface MessageSource {
   similarityScore?: number;
 }
 
+export interface ProcessingStep {
+  id: string;
+  label: string;
+  detail?: string;
+  state: 'active' | 'done' | 'warn';
+  durationMs?: number;
+}
+
 export interface ChatMessage {
   id: string;
   conversationId: string;
@@ -39,6 +47,7 @@ export interface ChatMessage {
   responseTimeMs?: number;
   retrievalLogId?: string;
   sufficientContext?: boolean;
+  steps?: ProcessingStep[];
   createdAt: string;
   isStreaming?: boolean;
 }

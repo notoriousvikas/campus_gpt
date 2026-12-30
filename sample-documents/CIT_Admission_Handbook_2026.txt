@@ -1,23 +1,23 @@
 [Page 1]
 CAMPUS INSTITUTE OF TECHNOLOGY (CIT)
-ADMISSION HANDBOOK 2026-27
+COMPLETE ADMISSIONS, ACADEMICS, PLACEMENTS & CAMPUS OPPORTUNITIES HANDBOOK 2026-27
 (FICTIONAL DEMONSTRATION DATA FOR ACADEMIC PROJECT)
 
-1. Programs Offered and Seat Intake
-Campus Institute of Technology (CIT) offers the following full-time undergraduate and postgraduate programs:
-- B.Tech in Computer Science and Engineering (CSE): 4 years, 180 seats
-- B.Tech in Artificial Intelligence and Data Science (AI&DS): 4 years, 120 seats
-- B.Tech in Electronics and Communication Engineering (ECE): 4 years, 120 seats
-- B.Tech in Mechanical Engineering (ME): 4 years, 60 seats
+1. Programs Offered, Seat Intake & Entrance Cutoffs
+Campus Institute of Technology (CIT) is an autonomous engineering and management institute accredited with NAAC A+ Grade and NBA accreditation for core B.Tech programs. CIT offers the following full-time programs:
+- B.Tech in Computer Science and Engineering (CSE): 4 years, 180 seats | Typical CITET/JEE Cutoff: Top 12,000 rank
+- B.Tech in Artificial Intelligence and Data Science (AI&DS): 4 years, 120 seats | Typical Cutoff: Top 15,000 rank
+- B.Tech in Electronics and Communication Engineering (ECE): 4 years, 120 seats | Typical Cutoff: Top 22,000 rank
+- B.Tech in Mechanical Engineering (ME): 4 years, 60 seats | Typical Cutoff: Top 35,000 rank
 - M.Tech in Computer Science and Engineering: 2 years, 30 seats
 - MCA (Master of Computer Applications): 2 years, 60 seats
-- MBA (Master of Business Administration): 2 years, 60 seats
+- MBA (Master of Business Administration - Finance, Marketing, Business Analytics): 2 years, 60 seats
 
 2. Admission Eligibility Criteria
-- B.Tech Programs: Candidates must have passed Class 12 (10+2) or equivalent with Physics, Mathematics, and Chemistry/Computer Science with a minimum aggregate of 60% marks (55% for reserved category applicants). Valid score in JEE Main or CIT Entrance Test (CITET) is required.
+- B.Tech Programs: Candidates must have passed Class 12 (10+2) or equivalent with Physics, Mathematics, and Chemistry/Computer Science with a minimum aggregate of 60% marks (55% for reserved category applicants). Valid score in JEE Main, KCET, or CIT Entrance Test (CITET) is required.
 - M.Tech Programs: B.E./B.Tech in a relevant branch with at least 60% aggregate marks and a valid GATE score (preferred) or CIT PG entrance score.
 - MCA Program: Bachelor's degree in BCA/B.Sc. (CS/IT) or any graduate degree with Mathematics at 10+2 or graduation level, with at least 55% aggregate marks.
-- MBA Program: Bachelor's degree in any discipline with minimum 55% marks and valid CAT/MAT/CMAT score.
+- MBA Program: Bachelor's degree in any discipline with minimum 55% marks and valid CAT/MAT/CMAT/PGCET score.
 
 [Page 2]
 3. Admission Procedure
@@ -35,21 +35,25 @@ Step 5: Pay the first-semester tuition fee to confirm seat allotment and receive
 - Orientation & Classes Commence: August 3, 2026
 
 [Page 3]
-5. Annual Fee Structure (Fictional Demo Figures in INR)
+5. Complete Fee Structure & Payment Options (Fictional Demo Figures in INR)
 - B.Tech CSE / AI&DS: Tuition INR 1,45,000 per year | Development Fee INR 15,000 | Caution Deposit (one-time, refundable) INR 10,000
 - B.Tech ECE: Tuition INR 1,35,000 per year | Development Fee INR 15,000 | Caution Deposit INR 10,000
 - B.Tech Mechanical: Tuition INR 1,20,000 per year | Development Fee INR 12,000 | Caution Deposit INR 10,000
 - M.Tech / MCA: Tuition INR 95,000 per year | Development Fee INR 10,000
 - MBA: Tuition INR 1,30,000 per year | Development Fee INR 15,000
-- Hostel Accommodation (optional): INR 72,000 per year (Twin-sharing room) plus Mess Charges INR 48,000 per year.
+- Hostel Accommodation (optional): Non-AC Twin-Sharing INR 72,000 per year | AC Twin-Sharing INR 96,000 per year | Single Room (Senior Years) INR 1,10,000 per year
+- Hostel Mess Charges: INR 48,000 per year (4 meals daily, hygienic veg & non-veg options)
 - Campus Bus Transport (optional): INR 18,000 to INR 28,000 per year depending on route distance.
+- Examination Fee: INR 1,200 per semester.
+- Payment & Education Loan Support: Fees can be paid in two semester-wise installments via UPI, NetBanking, or DD. CIT provides bonafide fee-structure letters for bank education loans (SBI, Canara Bank, HDFC Credila).
+- Refund Policy: 100% tuition refund if withdrawn at least 15 days before classes commence (INR 1,000 processing fee deducted).
 
 [Page 4]
 6. Required Documents for Admission Verification
 Candidates must bring originals along with two self-attested photocopies of:
 - Class 10 Marksheet and Passing Certificate (date of birth proof)
 - Class 12 Marksheet and Passing Certificate
-- Entrance Exam Scorecard (JEE Main / CITET / GATE / CAT)
+- Entrance Exam Scorecard (JEE Main / KCET / CITET / GATE / CAT)
 - Transfer Certificate (TC) and Migration Certificate
 - Character / Conduct Certificate from the previous institution
 - Government Photo ID Proof (Aadhaar / Passport)
@@ -59,9 +63,47 @@ Candidates must bring originals along with two self-attested photocopies of:
 - Six recent passport-size color photographs
 
 7. Scholarships and Financial Aid
-- CIT Merit Scholarship: 50% tuition waiver for students securing 95%+ in Class 12 or top 5% rank in CITET.
+- CIT Merit Scholarship: 50% tuition waiver for students securing 95%+ in Class 12 or top 5% rank in CITET/JEE.
 - Excellence Continuation Scholarship: 25% tuition waiver for students maintaining 9.0+ CGPA with zero backlogs and 85%+ attendance.
 - Need-Based Aid: Up to 40% tuition concession for families with annual income below INR 3,00,000.
 - Sports & Cultural Quota: 20% tuition waiver for national-level medal winners.
+- Sibling & Alumni Grant: 10% first-year tuition discount for siblings of current CIT students or children of CIT alumni.
+
+[Page 5]
+8. Academic System, CGPA, Grading Scale & Attendance Rules
+- Credit System: Choice Based Credit System (CBCS) with 160 total credits across 8 semesters for B.Tech (20 to 22 credits per semester).
+- Internal & External Marks: Theory subjects carry 100 marks — 40 marks Continuous Internal Evaluation (two Mid-Semester Tests, quizzes, mini-projects) and 60 marks End-Semester Examination.
+- Minimum Attendance: 75% attendance in each subject is mandatory to appear for End-Semester Examinations (65% to 74% eligible for medical/sports condonation with INR 1,500 fee; below 65% detained).
+- 10-Point CGPA Grading Scale:
+  - O (Outstanding, 90-100 marks): 10 Grade Points
+  - A+ (Excellent, 80-89 marks): 9 Grade Points
+  - A (Very Good, 70-79 marks): 8 Grade Points
+  - B+ (Good, 60-69 marks): 7 Grade Points
+  - B (Above Average, 50-59 marks): 6 Grade Points
+  - C (Pass, 40-49 marks): 5 Grade Points
+  - F (Fail, Below 40 marks): 0 Grade Points
+- CGPA Calculation & Conversion Formula: SGPA = Sum(Course Credits * Grade Points) / Total Semester Credits. CGPA is the weighted average across all completed semesters. Approximate Percentage = (CGPA - 0.75) * 10.
+- Passing Criteria: Minimum 40% overall (CIE + ESE) and at least 35% (21/60) in the End-Semester Exam.
+
+[Page 6]
+9. Campus Placements, Packages & Career Opportunities (2025-26 Batch Demo Data)
+- Placement Rate: 90.0% (378 out of 420 eligible registered students placed).
+- Highest Package Offered: INR 34.0 LPA (Software Engineer at CloudCore Systems).
+- Overall Average Package: INR 8.4 LPA | Median Package: INR 7.2 LPA.
+- B.Tech CSE & AI&DS Average Package: INR 10.6 LPA.
+- Total Visiting Companies: 68 recruiters, including CloudCore Systems, NovaStack Labs, ByteForge AI, FinEdge Technologies, TCS (Ninja & Digital), Infosys (SP/DSE), Wipro Turbo, Accenture, Capgemini, Cognizant, SiliconWave Semiconductors, and Zenith Analytics.
+- Placement Eligibility: Minimum 6.5 CGPA (7.5+ CGPA for Dream/Product companies) and zero active backlogs at the time of registration.
+- Dream & Super Dream Policy: Students holding a regular offer (< 8 LPA) can upgrade to Dream Offers (8-15 LPA) and Super Dream Offers (> 15 LPA).
+- Internships & Stipends: Mandatory 6-to-8-week summer internship after Semester 6 (2 credits), plus optional 6-month Semester-8 industry internship. Average internship stipend is INR 22,000/month (highest INR 75,000/month), with 42 Pre-Placement Offers (PPOs).
+- Placement Training: 120-hour DSA & Competitive Coding Bootcamp, aptitude prep, mock interviews with alumni, and resume clinics starting Semester 5.
+
+[Page 7]
+10. Research, Innovation, Student Clubs & Campus Opportunities
+- Innovation & Incubation Center (CIT Spark): Provides seed grants up to INR 2,50,000 for student startups, 3D printing/IoT makerspace, and patent filing support.
+- Specialized Centers of Excellence: AI & Deep Learning Lab (NVIDIA GPU workstations), Cloud & Cybersecurity Lab, Robotics & Embedded Systems Lab, and EV Powertrain Lab.
+- International & Industry Opportunities: Student exchange MoUs with 6 partner universities in Germany, Singapore, and Japan; funded undergraduate research fellowships; and AWS/Google Cloud/Cisco campus academy certifications.
+- Student Life & Clubs: 24 active clubs including IEEE Student Branch, ACM Chapter, Coding & AI Guild, Robotics Club, Entrepreneurship Cell (E-Cell), Cultural & Music Society, and Literary Club.
+- Annual Flagship Events: CITronix (National Annual Tech Fest & 36-hour Hackathon in October) and Aarohan (Annual Cultural & Sports Fest).
+- Campus Facilities: 24/7 Wi-Fi campus, Central Library open 8:00 AM to 10:00 PM (11:30 PM during exams) with IEEE/Springer/ACM e-resources, 24x7 Campus Health Center & ambulance, indoor sports complex, gym, and 4 multi-cuisine cafeterias.
 
 Contact: Admissions Office | admissions@cit-demo.edu | +91-80-5550-1001 | Block A, Ground Floor, Mon-Sat 9:00 AM - 5:00 PM.

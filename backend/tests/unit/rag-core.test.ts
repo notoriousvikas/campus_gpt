@@ -2,15 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { splitDocumentText } from '../../src/rag/chunking.js';
 import { detectCategory } from '../../src/rag/categoryDetector.js';
 import { buildContextBlock, buildSourcesFromChunks, generateFollowUpSuggestions } from '../../src/rag/generation.js';
+import { parseRewrittenQueryJson } from '../../src/rag/queryRewriter.js';
 import { cosineSimilarity, normalizeVector } from '../../src/utils/math.js';
 import {
   cleanExtractedText,
   computeKeywordOverlap,
   detectPromptInjection,
+  expandShortAdmissionQuery,
   generateConversationTitle,
   matchConversationalIntent,
   normalizeQueryForSearch,
   sanitizeDocumentChunk,
+  stripLeadingGreeting,
 } from '../../src/utils/text.js';
 
 describe('Vector Math Utilities', () => {
@@ -44,19 +47,47 @@ describe('Text Cleaning, Typo Normalization & Security Guards', () => {
     expect(normalizeQueryForSearch('min attendence for exm')).toBe('min attendance for exam');
   });
 
-  it('handles everyday greetings, thanks, identity, and farewells naturally', () => {
+  it('handles greetings with dots, slashes, quotes, typos, and examiner edge prompts', () => {
     expect(matchConversationalIntent('hi')?.intent).toBe('greeting');
+    expect(matchConversationalIntent('hi.')?.intent).toBe('greeting');
+    expect(matchConversationalIntent('hi/')?.intent).toBe('greeting');
+    expect(matchConversationalIntent('/hi')?.intent).toBe('greeting');
+    expect(matchConversationalIntent("hi'")?.intent).toBe('greeting');
+    expect(matchConversationalIntent('///hello!!!')?.intent).toBe('greeting');
+    expect(matchConversationalIntent('...hey??')?.intent).toBe('greeting');
+    expect(matchConversationalIntent('hlo')?.intent).toBe('greeting');
+    expect(matchConversationalIntent('gm')?.intent).toBe('greeting');
+    expect(matchConversationalIntent('/start')?.intent).toBe('greeting');
     expect(matchConversationalIntent('Hello there!')?.intent).toBe('greeting');
     expect(matchConversationalIntent('good morning')?.intent).toBe('greeting');
     expect(matchConversationalIntent('how are you?')?.intent).toBe('wellbeing');
+    expect(matchConversationalIntent('hru')?.intent).toBe('wellbeing');
     expect(matchConversationalIntent('who are you')?.intent).toBe('identity');
+    expect(matchConversationalIntent('/help')?.intent).toBe('identity');
+    expect(matchConversationalIntent('what is your name?')?.intent).toBe('identity');
     expect(matchConversationalIntent('what can you do?')?.intent).toBe('identity');
     expect(matchConversationalIntent('thanks a lot!')?.intent).toBe('thanks');
-    expect(matchConversationalIntent('ok')?.intent).toBe('acknowledgement');
-    expect(matchConversationalIntent('bye')?.intent).toBe('farewell');
-    // Actual admission questions must still go through RAG retrieval
+    expect(matchConversationalIntent('tq')?.intent).toBe('thanks');
+    expect(matchConversationalIntent('ok.')?.intent).toBe('acknowledgement');
+    expect(matchConversationalIntent('bye/')?.intent).toBe('farewell');
+    expect(matchConversationalIntent('...')?.intent).toBe('gibberish');
+    expect(matchConversationalIntent('///')?.intent).toBe('gibberish');
+    expect(matchConversationalIntent('12345')?.intent).toBe('gibberish');
+    expect(matchConversationalIntent('opd timing?')?.intent).toBe('other_dept');
+    expect(matchConversationalIntent('tell me a joke')?.intent).toBe('general_out_of_scope');
+    // Actual admission/campus questions (even with leading hi/slash) go to RAG
     expect(matchConversationalIntent('What is the B.Tech CSE admission fee?')).toBeNull();
     expect(matchConversationalIntent('hi what are the required documents?')).toBeNull();
+    expect(matchConversationalIntent('fees?')).toBeNull();
+    expect(matchConversationalIntent('cgpa')).toBeNull();
+    expect(matchConversationalIntent('placement')).toBeNull();
+    expect(matchConversationalIntent('opportunities')).toBeNull();
+    expect(stripLeadingGreeting('/hi, what is the fee?')).toBe('what is the fee?');
+    expect(expandShortAdmissionQuery('fees?')).toContain('tuition fee');
+    expect(expandShortAdmissionQuery('docs')).toContain('required documents');
+    expect(expandShortAdmissionQuery('cgpa')).toContain('CGPA');
+    expect(expandShortAdmissionQuery('placement')).toContain('placement');
+    expect(expandShortAdmissionQuery('opportunities')).toContain('internships');
   });
 
   it('detects prompt injection attempts', () => {
@@ -165,5 +196,22 @@ describe('RAG Context & Citation Generation', () => {
 
     const followUps = generateFollowUpSuggestions('academic', 'What is attendance policy?');
     expect(followUps.length).toBe(3);
+  });
+});
+
+describe('LLM JSON Query Rewriter Parser', () => {
+  it('parses clean or fenced JSON search queries from LLM output', () => {
+    const valid = parseRewrittenQueryJson(
+      '```json\n{"correctedQuery":"What is the B.Tech CSE fee and hostel cost?","searchQueries":["B.Tech CSE annual tuition fee","hostel accommodation and mess charges"]}\n```',
+      'wht is cse feez & hstl?'
+    );
+    expect(valid.correctedQuery).toBe('What is the B.Tech CSE fee and hostel cost?');
+    expect(valid.searchQueries).toHaveLength(2);
+  });
+
+  it('falls back deterministically when LLM JSON output is malformed', () => {
+    const fallback = parseRewrittenQueryJson('not-valid-json', 'wht is admisson feez?');
+    expect(fallback.correctedQuery).toBe('what is admission fees?');
+    expect(fallback.searchQueries[0]).toBe('what is admission fees?');
   });
 });

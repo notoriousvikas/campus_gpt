@@ -114,6 +114,7 @@ async function runLocalCosineFallback(
  */
 export async function retrieveRelevantChunks(params: {
   query: string;
+  queries?: string[];
   category: CategoryId;
   contextHint?: string;
   topK?: number;
@@ -124,57 +125,75 @@ export async function retrieveRelevantChunks(params: {
   const similarityThreshold = params.similarityThreshold ?? env.SIMILARITY_THRESHOLD;
   const normalizedQuery = normalizeQueryForSearch(params.query);
 
-  // Combine brief conversation hint for follow-up questions like "What documents do I need?"
-  const embeddingInput = params.contextHint
-    ? `${normalizedQuery} (context: ${normalizeQueryForSearch(params.contextHint).slice(0, 140)})`
-    : normalizedQuery;
+  const queryList =
+    params.queries && params.queries.length > 0
+      ? Array.from(new Set(params.queries.map((q) => normalizeQueryForSearch(q)).filter(Boolean))).slice(0, 3)
+      : [normalizedQuery];
 
-  const embeddingResult = await generateEmbedding(embeddingInput);
-
-  let rawCandidates: RawSearchCandidate[] = [];
   let searchMethod: 'atlas_vector_search' | 'local_cosine_fallback' = 'atlas_vector_search';
+  let embeddingModel = env.EMBEDDING_MODEL;
+  let embeddingDimensions = 384;
 
-  try {
-    rawCandidates = await tryAtlasVectorSearch(embeddingResult.vector, params.category, topK);
-    // If Atlas returned nothing because the index isn't populated or missing, double-check via fallback
-    if (rawCandidates.length === 0) {
-      const count = await DocumentChunk.countDocuments({ category: params.category });
-      if (count > 0) {
-        searchMethod = 'local_cosine_fallback';
-        rawCandidates = await runLocalCosineFallback(
-          embeddingResult.vector,
-          params.category,
-          topK
-        );
+  // Deduplicate chunks across multi-query retrieval, keeping the highest score per chunk
+  const mergedMap = new Map<string, RetrievedChunk>();
+
+  for (let qi = 0; qi < queryList.length; qi++) {
+    const qText = queryList[qi];
+    const embeddingInput =
+      qi === 0 && params.contextHint
+        ? `${qText} (context: ${normalizeQueryForSearch(params.contextHint).slice(0, 140)})`
+        : qText;
+
+    const embeddingResult = await generateEmbedding(embeddingInput);
+    embeddingModel = embeddingResult.model;
+    embeddingDimensions = embeddingResult.dimensions;
+
+    let rawCandidates: RawSearchCandidate[] = [];
+    try {
+      rawCandidates = await tryAtlasVectorSearch(embeddingResult.vector, params.category, topK);
+      if (rawCandidates.length === 0) {
+        const count = await DocumentChunk.countDocuments({ category: params.category });
+        if (count > 0) {
+          searchMethod = 'local_cosine_fallback';
+          rawCandidates = await runLocalCosineFallback(
+            embeddingResult.vector,
+            params.category,
+            topK
+          );
+        }
+      }
+    } catch {
+      searchMethod = 'local_cosine_fallback';
+      rawCandidates = await runLocalCosineFallback(embeddingResult.vector, params.category, topK);
+    }
+
+    for (const candidate of rawCandidates) {
+      if (candidate.category !== params.category) continue;
+      const simScore = Number(Math.max(0, Math.min(1, candidate.score)).toFixed(4));
+      const kwScore = computeKeywordOverlap(qText, candidate.text);
+      const hybridScore = Number(Math.min(1, simScore * 0.88 + kwScore * 0.12).toFixed(4));
+      const passedThreshold =
+        simScore >= similarityThreshold || hybridScore >= similarityThreshold + 0.04;
+
+      const key = `${String(candidate.documentId)}:${candidate.chunkIndex}`;
+      const existing = mergedMap.get(key);
+      if (!existing || hybridScore > existing.hybridScore) {
+        mergedMap.set(key, {
+          documentId: String(candidate.documentId),
+          documentName: candidate.documentName,
+          category: candidate.category,
+          pageNumber: candidate.pageNumber ?? null,
+          chunkIndex: candidate.chunkIndex,
+          text: candidate.text,
+          similarityScore: simScore,
+          hybridScore,
+          passedThreshold,
+        });
       }
     }
-  } catch {
-    searchMethod = 'local_cosine_fallback';
-    rawCandidates = await runLocalCosineFallback(embeddingResult.vector, params.category, topK);
   }
 
-  // Light hybrid score blending semantic cosine similarity (88%) + keyword overlap (12%)
-  // Keeps semantic matching dominant while boosting exact acronyms/numbers like "75%", "OPD", "CTC".
-  const ranked: RetrievedChunk[] = rawCandidates
-    .filter((c) => c.category === params.category) // Double-enforce strict category isolation
-    .map((candidate) => {
-      const simScore = Number(Math.max(0, Math.min(1, candidate.score)).toFixed(4));
-      const kwScore = computeKeywordOverlap(normalizedQuery, candidate.text);
-      const hybridScore = Number(Math.min(1, simScore * 0.88 + kwScore * 0.12).toFixed(4));
-      const passedThreshold = simScore >= similarityThreshold || hybridScore >= similarityThreshold + 0.04;
-
-      return {
-        documentId: String(candidate.documentId),
-        documentName: candidate.documentName,
-        category: candidate.category,
-        pageNumber: candidate.pageNumber ?? null,
-        chunkIndex: candidate.chunkIndex,
-        text: candidate.text,
-        similarityScore: simScore,
-        hybridScore,
-        passedThreshold,
-      };
-    })
+  const ranked = Array.from(mergedMap.values())
     .sort((a, b) => b.hybridScore - a.hybridScore)
     .slice(0, topK);
 
@@ -187,8 +206,8 @@ export async function retrieveRelevantChunks(params: {
     relevantChunks,
     sufficientContext,
     searchMethod,
-    embeddingModel: embeddingResult.model,
-    embeddingDimensions: embeddingResult.dimensions,
+    embeddingModel,
+    embeddingDimensions,
     normalizedQuery,
     retrievalLatencyMs,
     topK,

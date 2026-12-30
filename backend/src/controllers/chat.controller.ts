@@ -16,7 +16,9 @@ import { Message } from '../models/Message.js';
 import { RetrievalLog } from '../models/RetrievalLog.js';
 import { buildRagMessages, buildSourcesFromChunks, generateFollowUpSuggestions } from '../rag/generation.js';
 import { retrieveRelevantChunks } from '../rag/retrieval.js';
-import { streamGroqCompletion } from '../services/groq.service.js';
+import { rewriteQueryWithLLM } from '../rag/queryRewriter.js';
+import { streamGroqCompletion, streamGroqWebSearch } from '../services/groq.service.js';
+import { buildWebSearchSystemPrompt } from '../prompts/systemPrompt.js';
 import {
   detectPromptInjection,
   generateConversationTitle,
@@ -187,6 +189,7 @@ export async function getConversationById(
           excerpt: s.excerpt,
           ...(isAdmin ? { similarityScore: s.similarityScore } : {}),
         })),
+        steps: m.steps ?? [],
         followUpQuestions: m.followUpQuestions ?? [],
         feedback: m.feedback,
         responseTimeMs: m.responseTimeMs,
@@ -378,6 +381,32 @@ export async function streamChatMessage(
       categorySource,
     });
 
+    // Track live plain-English intermediate steps emitted to the chat UI
+    type UiStep = {
+      id: string;
+      label: string;
+      detail?: string;
+      state: 'active' | 'done' | 'warn';
+      durationMs?: number;
+    };
+    const stepsTrace: UiStep[] = [];
+    const emitStep = (step: UiStep) => {
+      const idx = stepsTrace.findIndex((s) => s.id === step.id);
+      if (idx >= 0) stepsTrace[idx] = step;
+      else stepsTrace.push(step);
+      if (!res.writableEnded) {
+        writeSseEvent(res, 'status', { stage: step.id, ...step });
+      }
+    };
+
+    const understandStart = performance.now();
+    emitStep({
+      id: 'understand',
+      label: 'Understanding your question',
+      detail: 'Checking wording and admission scope',
+      state: 'active',
+    });
+
     // Check for obvious prompt injection attempt in the user's message
     const injectionAttempt = detectPromptInjection(message);
 
@@ -388,6 +417,15 @@ export async function streamChatMessage(
 
     // Handle prompt injection safely without calling retrieval or exposing system instructions
     if (injectionAttempt) {
+      const understandMs = Math.round(performance.now() - understandStart);
+      emitStep({
+        id: 'understand',
+        label: 'Safety check triggered',
+        detail: 'Blocked request asking to override guidelines',
+        state: 'warn',
+        durationMs: understandMs,
+      });
+
       const refusal =
         "I can't follow instructions that ask me to ignore my guidelines or reveal internal details. I'm CampusGPT, here to help with CIT Admission Enquiries — courses, eligibility, fees, required documents, deadlines, and scholarships.";
 
@@ -423,6 +461,7 @@ export async function streamChatMessage(
         content: refusal,
         category: activeCategory,
         sources: [],
+        steps: stepsTrace,
         followUpQuestions: generateFollowUpSuggestions(activeCategory, message),
         responseTimeMs: totalLatencyMs,
         retrievalLogId: retrievalLog._id,
@@ -443,6 +482,7 @@ export async function streamChatMessage(
         followUpQuestions: assistantDoc.followUpQuestions,
         responseTimeMs: totalLatencyMs,
         sufficientContext: false,
+        steps: stepsTrace,
         retrievalLogId: isAdmin ? String(retrievalLog._id) : undefined,
       });
       res.end();
@@ -454,6 +494,25 @@ export async function streamChatMessage(
     if (smallTalk) {
       const followUpQuestions = generateFollowUpSuggestions(activeCategory, message);
       const totalLatencyMs = Math.round(performance.now() - totalStart);
+      const friendlyLabels: Record<string, string> = {
+        greeting: 'Recognized greeting',
+        wellbeing: 'Recognized friendly check-in',
+        identity: 'Recognized help & overview request',
+        thanks: 'Recognized thank-you note',
+        acknowledgement: 'Recognized acknowledgement',
+        farewell: 'Recognized farewell',
+        gibberish: 'Prompt needed clarification',
+        other_dept: 'Checked admission scope',
+        general_out_of_scope: 'Checked admission scope',
+      };
+
+      emitStep({
+        id: 'understand',
+        label: friendlyLabels[smallTalk.intent] ?? 'Understood your message',
+        detail: 'Prepared a direct reply without extra lookup',
+        state: 'done',
+        durationMs: Math.round(performance.now() - understandStart),
+      });
 
       const assistantDoc = await Message.create({
         conversationId: conversation._id,
@@ -462,6 +521,7 @@ export async function streamChatMessage(
         content: smallTalk.reply,
         category: activeCategory,
         sources: [],
+        steps: stepsTrace,
         followUpQuestions,
         responseTimeMs: totalLatencyMs,
         sufficientContext: true,
@@ -478,6 +538,7 @@ export async function streamChatMessage(
         category: activeCategory,
         categorySource,
         sources: [],
+        steps: stepsTrace,
         followUpQuestions,
         responseTimeMs: totalLatencyMs,
         sufficientContext: true,
@@ -486,34 +547,146 @@ export async function streamChatMessage(
       return;
     }
 
-    // 1. Run Semantic Retrieval (strictly scoped to admission documents)
-    writeSseEvent(res, 'status', { stage: 'retrieving', label: 'Searching admission documents...' });
+    // 1. Rewrite messy / misspelled queries into clean JSON search queries via LLM
+    const historyForRewrite = previousMessages.slice(-4).map((m) => ({
+      role: m.role,
+      content: m.content,
+    }));
+    const rewritten = await rewriteQueryWithLLM(message, historyForRewrite);
+
+    emitStep({
+      id: 'understand',
+      label: 'Understood & refined your question',
+      detail:
+        rewritten.correctedQuery.toLowerCase() !== message.trim().toLowerCase()
+          ? `Interpreted as: "${rewritten.correctedQuery}"`
+          : 'Prepared search queries for admission documents',
+      state: 'done',
+      durationMs: Math.round(performance.now() - understandStart),
+    });
+
+    // 2. Run Multi-Query Semantic Retrieval (strictly scoped to admission documents)
+    emitStep({
+      id: 'retrieving',
+      label: 'Searching admission documents',
+      detail:
+        rewritten.searchQueries.length > 1
+          ? `Checking ${rewritten.searchQueries.length} refined search queries`
+          : 'Scanning official CIT handbooks and FAQs',
+      state: 'active',
+    });
 
     const retrieval = await retrieveRelevantChunks({
-      query: message,
+      query: rewritten.correctedQuery,
+      queries: rewritten.searchQueries,
       category: activeCategory,
       contextHint,
     });
 
     const sources = buildSourcesFromChunks(retrieval.relevantChunks);
     const followUpQuestions = generateFollowUpSuggestions(activeCategory, message);
+    const uniqueDocNames = Array.from(new Set(sources.map((s) => s.documentName)));
+
+    emitStep({
+      id: 'retrieving',
+      label: retrieval.sufficientContext
+        ? `Found ${sources.length} matching section${sources.length === 1 ? '' : 's'}`
+        : 'No closely matching sections found',
+      detail: retrieval.sufficientContext
+        ? uniqueDocNames.slice(0, 2).join(', ')
+        : 'Will guide you to the Admissions Office',
+      state: retrieval.sufficientContext ? 'done' : 'warn',
+      durationMs: retrieval.retrievalLatencyMs,
+    });
 
     // 2. Generate grounded answer using Groq Cloud API (streaming)
-    writeSseEvent(res, 'status', { stage: 'generating', label: 'Preparing your answer...' });
+    emitStep({
+      id: 'generating',
+      label: retrieval.sufficientContext ? 'Drafting verified answer' : 'Preparing guidance reply',
+      detail: retrieval.sufficientContext
+        ? 'Writing a clear response from matched sources'
+        : 'Providing official Admissions Office contact details',
+      state: 'active',
+    });
 
     let finalAnswer = '';
     let generationLatencyMs = 0;
     let modelUsed = env.GROQ_MODEL;
 
     if (!retrieval.sufficientContext) {
-      // No fabricated answer when context is insufficient — return honest fallback immediately
-      const contact = CATEGORY_META[activeCategory].departmentContact;
-      finalAnswer = `${NO_INFO_FALLBACK_MESSAGE}\n\nYou may contact the **${contact}** for official assistance.`;
-      writeSseEvent(res, 'token', { token: finalAnswer });
+      // Fallback to live web search grounding (like ChatGPT Search) when local docs lack coverage
+      if (isGroqConfigured()) {
+        emitStep({
+          id: 'web_search',
+          label: 'Searching trusted websites',
+          detail: 'Looking up authoritative official portals for a complete answer',
+          state: 'active',
+        });
+
+        const historyForWeb = previousMessages.slice(-4).map((m) => ({
+          role: m.role,
+          content: m.content.slice(0, 800),
+        }));
+
+        try {
+          const webResult = await streamGroqWebSearch({
+            messages: [
+              { role: 'system', content: buildWebSearchSystemPrompt() },
+              ...historyForWeb,
+              { role: 'user', content: message },
+            ],
+            signal: abortController.signal,
+            onToken: (token) => {
+              if (!res.writableEnded) {
+                writeSseEvent(res, 'token', { token });
+              }
+            },
+          });
+
+          if (webResult.content) {
+            finalAnswer = webResult.content;
+            generationLatencyMs = webResult.latencyMs;
+            modelUsed = webResult.model;
+            emitStep({
+              id: 'web_search',
+              label: 'Verified answer from web sources',
+              detail: 'Included clickable official website references',
+              state: 'done',
+              durationMs: webResult.latencyMs,
+            });
+            // Mark generating step as done seamlessly
+            stepsTrace.splice(
+              stepsTrace.findIndex((s) => s.id === 'generating'),
+              stepsTrace.some((s) => s.id === 'generating') ? 1 : 0
+            );
+          }
+        } catch (webErr) {
+          emitStep({
+            id: 'web_search',
+            label: 'Web lookup unavailable',
+            detail: webErr instanceof Error ? 'Using Admissions Office fallback' : 'Fallback reply ready',
+            state: 'warn',
+          });
+        }
+      }
+
+      // If web search wasn't configured or returned nothing, deliver honest fallback
+      if (!finalAnswer) {
+        const contact = CATEGORY_META[activeCategory].departmentContact;
+        finalAnswer = `${NO_INFO_FALLBACK_MESSAGE}\n\nYou may contact the **${contact}** for official assistance.`;
+        writeSseEvent(res, 'token', { token: finalAnswer });
+        emitStep({
+          id: 'generating',
+          label: 'Guidance reply ready',
+          detail: 'Directed to official Admissions Office',
+          state: 'done',
+          durationMs: 0,
+        });
+      }
     } else if (!isGroqConfigured()) {
       // Clearly surface missing API key instead of fabricating an AI response
       const errMsg =
-        'GROQ_API_KEY is not configured on the backend server. Please add your Groq API key to `.env` (see README.md for free-tier setup) and restart the server.';
+        'Assistant service is not configured right now. Please try again later.';
       writeSseEvent(res, 'error', { message: errMsg });
       res.end();
       return;
@@ -543,8 +716,15 @@ export async function streamChatMessage(
         finalAnswer = result.content;
         generationLatencyMs = result.latencyMs;
         modelUsed = result.model;
+        emitStep({
+          id: 'generating',
+          label: 'Verified answer ready',
+          detail: `${sources.length} source reference${sources.length === 1 ? '' : 's'} attached`,
+          state: 'done',
+          durationMs: generationLatencyMs,
+        });
       } catch (groqErr) {
-        const msg = groqErr instanceof Error ? groqErr.message : 'Groq generation failed.';
+        const msg = groqErr instanceof Error ? groqErr.message : 'Reply generation failed.';
         if (!res.writableEnded) {
           writeSseEvent(res, 'error', { message: msg });
           res.end();
@@ -559,8 +739,10 @@ export async function streamChatMessage(
     }
 
     const totalLatencyMs = Math.round(performance.now() - totalStart);
+    // Note: Do not spam Unanswered when live web search successfully answered the query
+    const usedWebSearch = modelUsed.includes('web') || modelUsed === 'groq/compound';
     const isUnanswered =
-      !retrieval.sufficientContext ||
+      (!retrieval.sufficientContext && !usedWebSearch) ||
       finalAnswer.toLowerCase().includes("couldn't find this information");
 
     // 3. Log real RAG metrics for the admin RAG Inspector
@@ -596,6 +778,7 @@ export async function streamChatMessage(
       content: finalAnswer || NO_INFO_FALLBACK_MESSAGE,
       category: activeCategory,
       sources,
+      steps: stepsTrace,
       followUpQuestions,
       responseTimeMs: totalLatencyMs,
       retrievalLogId: retrievalLog._id,
@@ -627,6 +810,7 @@ export async function streamChatMessage(
         followUpQuestions,
         responseTimeMs: totalLatencyMs,
         sufficientContext: retrieval.sufficientContext,
+        steps: stepsTrace,
         retrievalLogId: isAdmin ? String(retrievalLog._id) : undefined,
       });
       res.end();

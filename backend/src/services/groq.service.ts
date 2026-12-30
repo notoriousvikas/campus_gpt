@@ -128,6 +128,105 @@ export async function streamGroqCompletion(options: StreamOptions): Promise<Comp
 }
 
 /**
+ * Performs live web-search-grounded completion via Groq Cloud API:
+ * Uses `browser_search` on GPT-OSS models (e.g., openai/gpt-oss-120b) or falls back
+ * seamlessly to Groq's built-in `groq/compound` web-search model.
+ * Streams/emits tokens via onToken and returns real latency.
+ */
+export async function streamGroqWebSearch(options: {
+  messages: ChatCompletionMessage[];
+  signal?: AbortSignal;
+  onToken: (token: string) => void;
+}): Promise<CompletionResult> {
+  const client = getClient();
+  const startTime = performance.now();
+
+  const tryBrowserSearch = async () => {
+    const isGptOss = env.GROQ_MODEL.toLowerCase().includes('gpt-oss');
+    if (isGptOss) {
+      const payload = {
+        model: env.GROQ_MODEL,
+        messages: options.messages,
+        temperature: 0.25,
+        max_completion_tokens: Math.max(env.GROQ_MAX_TOKENS, 1200),
+        tools: [{ type: 'browser_search' }],
+        stream: false,
+      };
+      const completion = await client.chat.completions.create(
+        payload as unknown as Parameters<typeof client.chat.completions.create>[0],
+        { signal: options.signal }
+      );
+      const text =
+        (completion as { choices?: Array<{ message?: { content?: string } }> }).choices?.[0]
+          ?.message?.content?.trim() ?? '';
+      return { text, model: `${env.GROQ_MODEL} (web)` };
+    }
+
+    // Fallback directly to Groq Compound model for built-in web search
+    const compoundCompletion = await client.chat.completions.create(
+      {
+        model: 'groq/compound',
+        messages: options.messages,
+        temperature: 0.25,
+        max_tokens: Math.max(env.GROQ_MAX_TOKENS, 1200),
+        stream: false,
+      },
+      { signal: options.signal }
+    );
+    const text = compoundCompletion.choices[0]?.message?.content?.trim() ?? '';
+    return { text, model: 'groq/compound' };
+  };
+
+  let result: { text: string; model: string };
+  try {
+    result = await tryBrowserSearch();
+    if (!result.text) {
+      throw new Error('Empty web search response');
+    }
+  } catch (primaryErr) {
+    if (options.signal?.aborted) {
+      return { content: '', model: env.GROQ_MODEL, latencyMs: Math.round(performance.now() - startTime) };
+    }
+    // Secondary fallback to groq/compound if primary model rejected browser_search
+    try {
+      const fallbackCompletion = await client.chat.completions.create(
+        {
+          model: 'groq/compound',
+          messages: options.messages,
+          temperature: 0.25,
+          max_tokens: Math.max(env.GROQ_MAX_TOKENS, 1200),
+          stream: false,
+        },
+        { signal: options.signal }
+      );
+      const text = fallbackCompletion.choices[0]?.message?.content?.trim() ?? '';
+      if (!text) throw primaryErr;
+      result = { text, model: 'groq/compound' };
+    } catch {
+      throw new Error(formatGroqError(primaryErr));
+    }
+  }
+
+  // Emit answer smoothly in small chunks so the UI renders with natural typing cadence
+  const words = result.text.split(/(\s+)/);
+  let buffer = '';
+  for (let i = 0; i < words.length; i++) {
+    if (options.signal?.aborted) break;
+    buffer += words[i];
+    if (buffer.length >= 24 || i === words.length - 1) {
+      options.onToken(buffer);
+      buffer = '';
+    }
+  }
+
+  return {
+    content: result.text,
+    model: result.model,
+    latencyMs: Math.round(performance.now() - startTime),
+  };
+}
+
+/**
  * Non-streaming Groq completion used for evaluation suite or short helper tasks.
  */
 export async function createGroqCompletion(

@@ -130,7 +130,14 @@ export interface StreamEventCallbacks {
     category: CategoryId;
     categorySource: 'manual' | 'auto' | 'memory';
   }) => void;
-  onStatus?: (data: { stage: string; label: string }) => void;
+  onStatus?: (data: {
+    id?: string;
+    stage: string;
+    label: string;
+    detail?: string;
+    state?: 'active' | 'done' | 'warn';
+    durationMs?: number;
+  }) => void;
   onToken?: (token: string) => void;
   onDone?: (data: {
     messageId: string;
@@ -142,6 +149,13 @@ export interface StreamEventCallbacks {
     followUpQuestions: string[];
     responseTimeMs: number;
     sufficientContext: boolean;
+    steps?: Array<{
+      id: string;
+      label: string;
+      detail?: string;
+      state: 'active' | 'done' | 'warn';
+      durationMs?: number;
+    }>;
     retrievalLogId?: string;
   }) => void;
   onError?: (message: string) => void;

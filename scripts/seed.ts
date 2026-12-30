@@ -130,11 +130,14 @@ async function runSeed() {
       originalFilename: item.filename,
       category: item.category,
       isDemoData: true,
-    });
+    }).select('+rawText');
 
-    if (existing && existing.status === 'indexed' && existing.chunkCount > 0) {
+    const incomingText = buffer.toString('utf-8').replace(/\r\n/g, '\n').trim();
+    const existingText = (existing?.rawText ?? '').replace(/\r\n/g, '\n').trim();
+
+    if (existing && existing.status === 'indexed' && existing.chunkCount > 0 && existingText === incomingText) {
       console.log(
-        `[Seed] Already indexed: ${item.displayName} (${existing.chunkCount} chunks) — skipping.`
+        `[Seed] Already indexed & up-to-date: ${item.displayName} (${existing.chunkCount} chunks) — skipping.`
       );
       continue;
     }

@@ -182,6 +182,26 @@ export function ChatWorkspace({ initialConversationId = null }: ChatWorkspacePro
             },
             onStatus: (status) => {
               setStreamingStatus(status.label);
+              const stepId = status.id ?? status.stage;
+              setMessages((prev) =>
+                prev.map((m) => {
+                  if (m.id !== tempAssistantId) return m;
+                  const existing = m.steps ?? [];
+                  const nextStep = {
+                    id: stepId,
+                    label: status.label,
+                    detail: status.detail,
+                    state: status.state ?? ('active' as const),
+                    durationMs: status.durationMs,
+                  };
+                  const idx = existing.findIndex((s) => s.id === stepId);
+                  const updated =
+                    idx >= 0
+                      ? existing.map((s, i) => (i === idx ? nextStep : s))
+                      : [...existing, nextStep];
+                  return { ...m, steps: updated };
+                })
+              );
             },
             onToken: (token) => {
               setMessages((prev) =>
@@ -204,6 +224,7 @@ export function ChatWorkspace({ initialConversationId = null }: ChatWorkspacePro
                         responseTimeMs: doneData.responseTimeMs,
                         retrievalLogId: doneData.retrievalLogId,
                         sufficientContext: doneData.sufficientContext,
+                        steps: doneData.steps ?? m.steps,
                         isStreaming: false,
                       }
                     : m
